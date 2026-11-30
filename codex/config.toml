@@ -272,6 +272,10 @@ url = "https://developers.openai.com/mcp"
 
 [mcp_servers.atlassian]
 url = "https://mcp.atlassian.com/v1/mcp"
+
+[mcp_servers.scrapling]
+command = "/home/giofahreza/.local/share/scrapling-mcp/venv/bin/scrapling-mcp"
+args = ["--executable-path", "/home/giofahreza/.cache/puppeteer/chrome/linux-146.0.7680.76/chrome-linux64/chrome"]
 # ~/.codex/config.toml
 [model_providers.aiproxy]
 name = "IO Gateway"
