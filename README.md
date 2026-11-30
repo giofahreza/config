@@ -121,9 +121,12 @@ terminal and GUI contexts, excluding remote desktop/VM windows. Other shortcut
 rules remain upstream defaults.
 
 Hyprland provides the native backend shortcuts that Toshy emits: Super+D opens
-fuzzel, Alt+F4 closes a window, and Alt+F10 toggles maximization. hyprshell handles
-Alt+Tab for Command+Tab; `scripts/cycle-app-window` handles Alt+grave for cycling
-the same application's windows. The former Super+letter and Super+number bindings are
+fuzzel, Alt+F4 closes a window, and Alt+F10 toggles maximization. Hyprshell handles
+Alt+Tab for Command+Tab. In the Lua session, Toshy emits the private
+Super+Ctrl+Alt+grave chord for Command+grave; a native Lua callback cycles the
+same application's windows, with Shift reversing direction. This keeps it
+separate from Hyprshell's reserved Alt+grave. Legacy sessions retain
+`scripts/cycle-app-window`. The former Super+letter and Super+number bindings are
 removed. Media/brightness keys, Print screenshots and touchpad gestures remain.
 Ctrl+Left/Right uses a private Super+Ctrl+Alt+arrow backend to cycle existing
 Hyprland workspaces in order, including workspaces on other monitors. This is

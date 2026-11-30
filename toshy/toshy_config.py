@@ -4066,6 +4066,24 @@ keymap("OptSpecialChars - US", {
 
 
 if DESKTOP_ENV == 'hyprland':
+    # Detect the session once when loading the config. Keep legacy .conf sessions
+    # usable until logout; the Lua backend is selected after the next login.
+    try:
+        _hyprland_lua = subprocess.run(
+            ["hyprctl", "eval", "return true"],
+            capture_output=True, text=True, timeout=2, check=False,
+        ).stdout.strip() == "ok"
+    except (OSError, subprocess.TimeoutExpired):
+        _hyprland_lua = False
+    if _hyprland_lua:
+        # Keep Command+grave separate from Hyprshell's reserved Alt+grave binding.
+        keymap("User Hyprland same-app windows", {
+            C("RC-Grave"):             C("Super-C-Alt-Grave"),
+            C("Shift-RC-Grave"):       C("Shift-Super-C-Alt-Grave"),
+        }, when = lambda ctx:
+            cnfg.screen_has_focus and
+            not ctx_app_is_remote
+        )
     # macOS Control+Command+Q locks the screen. Command is RC; physical
     # Control is Super in GUI apps or LC in terminals (including when held
     # across a focus change). Handle this before application shortcut rules.
