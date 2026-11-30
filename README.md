@@ -31,6 +31,30 @@ Git tracks only the hand-written files in `claude/` and `codex/` (settings, CLAU
 
 Hyprshell is launched with explicit paths to `~/config/hyprshell/config.toml` and `~/config/hyprshell/share`, so it does not need a `~/.config/hyprshell` symlink.
 
+The Linux desktop uses Hyprland 0.57.2 with the `hypr/hyprland.lua` entrypoint,
+Hyprshell 4.10.10 at `~/.local/bin/hyprshell`, and Arch's `lua-socket` package.
+Start it with `start-hyprland -- --config ~/config/hypr/hyprland.lua`.
+The old `hyprland.conf` is retained for the previous compositor; do not use it
+with the upgraded desktop. nwg-displays writes `monitors.lua` (used by the Lua
+session) and `monitors.conf` (used by the old config) together; reload Hyprland
+after changing the layout.
+
+Install the centralized user service without enabling a second startup path:
+
+```bash
+mkdir -p "$HOME/.config/systemd/user"
+ln -sfn "$HOME/config/hyprshell/hyprshell.service" "$HOME/.config/systemd/user/hyprshell.service"
+systemctl --user daemon-reload
+```
+
+The Lua session runs `scripts/start-hyprshell`, which imports the session
+environment and restarts this service. Hyprshell registers its own press and
+release bindings. `hypr/hyprshell-ipc.lua` changes the transport for its switcher
+bindings to direct, ordered Unix socket writes. This avoids separate helper
+processes delivering Close before Open during fast taps. It uses a 10 ms socket
+timeout and preserves the held-Alt check on Tab release. This integration targets
+the pinned Alt+Tab configuration and Hyprshell 4.10.10; verify it when upgrading.
+
 ### Linux desktop fonts and notifications
 
 Fuzzel, Waybar, and Mako use `Monofur Nerd Font Mono`. Install its font files

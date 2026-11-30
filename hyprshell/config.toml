@@ -1,11 +1,10 @@
-# Edit with `hyprshell config edit`
-version = 3
+# Hyprshell 4.10.10; Toshy's Command+Tab produces Alt+Tab.
+version = 4
 
 [windows]
 scale = 8.5
 items_per_row = 5
 
-# Toshy's Command+Tab produces Alt+Tab.
 [windows.switch]
 modifier = "alt"
 key = "Tab"
