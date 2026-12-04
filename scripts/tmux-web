@@ -1,0 +1,8 @@
+#!/bin/sh
+# Mark only this client so browser Option-key fallbacks do not affect other clients.
+if ! tmux has-session 2>/dev/null; then
+    printf '%s\n' 'No running tmux session found. Start a tmux session first.' >&2
+    exit 1
+fi
+tmux source-file "$HOME/.config/tmux/browser-bindings.conf" || exit 1
+TMUX_BROWSER_KEYS=1 exec tmux attach-session "$@"

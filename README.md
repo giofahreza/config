@@ -25,6 +25,10 @@ done
 # Claude Code and Codex homes (whole folders)
 ln -sfnT "$HOME/config/claude" "$HOME/.claude"
 ln -sfnT "$HOME/config/codex" "$HOME/.codex"
+
+# tmux browser-terminal helper (uses tmux/browser-bindings.conf)
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$HOME/config/scripts/tmux-web" "$HOME/.local/bin/tmux-web"
 ```
 
 Git tracks only the hand-written files in `claude/` and `codex/` (settings, CLAUDE.md, hooks, custom skills, Codex `*.config.toml` and model catalogs). Credentials, history, sessions, databases, logs and caches stay local; see `.gitignore`.
@@ -224,7 +228,7 @@ exec zsh
 - `fuzzel/` - Application launcher configuration
 - `mako/` - Notification configuration, linked from `~/.config/mako`
 - `toshy/toshy_config.py` - Toshy keyboard configuration
-- `scripts/` - Managed hyprshell startup and Toshy update helpers
+- `scripts/` - Managed hyprshell startup, Toshy update, and `tmux-web` helpers
 - `waybar/` - Waybar status bar configuration
 
 ## Commands
