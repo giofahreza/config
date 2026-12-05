@@ -1,6 +1,6 @@
-model = "gpt-5.6-sol"
-model_reasoning_effort = "xhigh"
-service_tier = "standard"
+model = "cod:gpt-5.6-luna"
+model_provider = "aiproxy"
+model_reasoning_effort = "medium"
 
 [projects."/home/giofahreza"]
 trust_level = "trusted"
@@ -254,6 +254,15 @@ trust_level = "trusted"
 [projects."/home/giofahreza/dev/yow/garmin"]
 trust_level = "trusted"
 
+[projects."/tmp/requirement-loop-e2e.A1sKlA/codex"]
+trust_level = "trusted"
+
+[projects."/tmp/codex-requirement-loop.NgUeTV"]
+trust_level = "trusted"
+
+[projects."/tmp/redoc-pr365-flow.JjtyDH/repo"]
+trust_level = "trusted"
+
 [notice.model_migrations]
 "gpt-5.3-codex" = "gpt-5.4"
 "gpt-5.2-codex" = "gpt-5.4"
@@ -279,9 +288,7 @@ args = ["--executable-path", "/home/giofahreza/.cache/puppeteer/chrome/linux-146
 # ~/.codex/config.toml
 [model_providers.aiproxy]
 name = "IO Gateway"
-# Real URL comes from $IOGW_BASE_URL via the codex() wrapper in ~/.zshrc.
-# This placeholder never resolves, so the gateway key is not sent anywhere if the variable is missing.
-base_url = "https://iogw-base-url-not-set.invalid/codex"
+base_url = "https://ai.qif.us/codex"
 env_key = "IOGW_GATEWAY_KEY"
 wire_api = "responses"
 requires_openai_auth = false
@@ -300,12 +307,16 @@ screen_reader_detection_done = true
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 4
 gpt-6-astra = 2
+"gpt-6.1-sol" = 1
 
 [marketplaces.axiomcode]
 source_type = "git"
 source = "https://github.com/AxiomCodeAI/axiomcodegraph.git"
 
 [plugins."axiomcode@axiomcode"]
+enabled = true
+
+[plugins."superpowers@openai-api-curated"]
 enabled = true
 
 [hooks.state]
@@ -336,3 +347,6 @@ trusted_hash = "sha256:1ae6b81fee3f9167fcfa4927a2770b903e5b9e1b7d98f0200afc7a268
 
 [hooks.state."axiomcode@axiomcode:hooks/hooks.json:stop:1:0"]
 trusted_hash = "sha256:9bedaffd809aec72489d90145aa8c6f048ee4f0c22e4b56e8cea45bc52fdd699"
+
+[hooks.state."/home/dev/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:3a7e0f70898f01669ee120b16d050d35c8e8583a81078ed87887b7526b228892"

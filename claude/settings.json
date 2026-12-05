@@ -26,11 +26,35 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/dev/config/agent-workflow/stop-gate.sh",
+            "timeout": 600,
+            "statusMessage": "Running requirement acceptance tests"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
     "type": "command",
     "command": "parent=$(basename $(dirname $(pwd))); current=$(basename $(pwd)); [ \"$parent\" = \"/\" ] && echo \"$current\" || echo \"$parent/$current\" | tr -d '\\n'; git branch --show-current 2>/dev/null | xargs -I {} echo ' @ {}'"
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "superpowers@superpowers-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "superpowers-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
+      }
+    }
   },
   "modelSettings": {
     "claude-sonnet-5-5": {
@@ -39,8 +63,5 @@
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark-daltonized",
-  "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true
-  }
+  "theme": "dark-daltonized"
 }
