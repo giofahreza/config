@@ -1,0 +1,8 @@
+# xterm-256color without mouse reporting, used by scripts/tmux-web.
+# tmux only enables mouse reporting for a client whose terminal type has these
+# capabilities, so a client using this type keeps native text selection (the
+# browser terminal cannot copy tmux mouse selections) while other clients keep
+# the mouse. Build with: tic -x tmux/xterm-nomouse.terminfo
+xterm-nomouse|xterm-256color without mouse reporting,
+	kmous@, XM@,
+	use=xterm-256color,

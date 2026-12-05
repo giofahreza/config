@@ -26,7 +26,7 @@ done
 ln -sfnT "$HOME/config/claude" "$HOME/.claude"
 ln -sfnT "$HOME/config/codex" "$HOME/.codex"
 
-# tmux browser-terminal helper (uses tmux/browser-bindings.conf)
+# tmux browser-terminal helper (uses tmux/browser-bindings.conf; builds tmux/xterm-nomouse.terminfo on first run)
 mkdir -p "$HOME/.local/bin"
 ln -sfn "$HOME/config/scripts/tmux-web" "$HOME/.local/bin/tmux-web"
 ```

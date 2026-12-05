@@ -5,4 +5,12 @@ if ! tmux has-session 2>/dev/null; then
     exit 1
 fi
 tmux source-file "$HOME/.config/tmux/browser-bindings.conf" || exit 1
+# The browser terminal cannot copy tmux mouse selections, so give this client a terminal
+# type without mouse reporting; the browser then selects and copies text natively.
+if infocmp xterm-nomouse >/dev/null 2>&1 || tic -x "$HOME/.config/tmux/xterm-nomouse.terminfo"; then
+    TERM=xterm-nomouse
+    export TERM
+else
+    printf '%s\n' 'tmux-web: could not build the xterm-nomouse terminfo; mouse stays enabled.' >&2
+fi
 TMUX_BROWSER_KEYS=1 exec tmux attach-session "$@"
