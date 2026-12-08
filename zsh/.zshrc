@@ -63,6 +63,8 @@ if [[ -o interactive ]]; then
 
   # Business MCP controls are maintained in ~/config and run on a remote host.
   business() { "$HOME/config/business/run" "$@" }
+  # Pentest controls are maintained in ~/config and run on a remote host.
+  pentest() { "$HOME/config/pentest/run" "$@" }
 
   # cx: smart Claude CLI wrapper. Mirrors the routing in
   # web-ai-cli's server/claude-sdk.js so that running `cx` locally behaves
