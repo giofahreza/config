@@ -1,6 +1,6 @@
-model = "cod:gpt-6.1-sol"
+model = "cod:gpt-6-luna"
 model_provider = "aiproxy"
-model_reasoning_effort = "high"
+model_reasoning_effort = "max"
 service_tier = "default"
 model_catalog_json = "~/.codex/model-catalogs/aiproxy.json"
 

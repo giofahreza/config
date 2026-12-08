@@ -274,8 +274,12 @@ url = "https://developers.openai.com/mcp"
 url = "https://mcp.atlassian.com/v1/mcp"
 
 [mcp_servers.scrapling]
-command = "/home/giofahreza/.local/share/scrapling-mcp/venv/bin/scrapling-mcp"
-args = ["--executable-path", "/home/giofahreza/.cache/puppeteer/chrome/linux-146.0.7680.76/chrome-linux64/chrome"]
+url = "SCRAPLING_MCP_BASE_URL"
+bearer_token_env_var = "SCRAPLING_MCP_AUTH_TOKEN"
+
+[mcp_servers.google-maps-scraper]
+command = "/home/giofahreza/.local/bin/google-maps-scraper-mcp"
+args = ["-mcp", "-data-folder", "/home/giofahreza/.local/share/google-maps-scraper/mcp"]
 # ~/.codex/config.toml
 [model_providers.aiproxy]
 name = "IO Gateway"
@@ -283,13 +287,6 @@ name = "IO Gateway"
 # This placeholder never resolves, so the gateway key is not sent anywhere if the variable is missing.
 base_url = "https://iogw-base-url-not-set.invalid/codex"
 env_key = "IOGW_GATEWAY_KEY"
-wire_api = "responses"
-requires_openai_auth = false
-
-[model_providers.minimax]
-name = "MiniMax"
-base_url = "https://api.minimax.io/v1"
-env_key = "MINIMAX_API_KEY"
 wire_api = "responses"
 requires_openai_auth = false
 
