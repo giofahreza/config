@@ -61,6 +61,9 @@ if [[ -o interactive ]]; then
   alias grep='grep --color=auto'
   alias md2pdf='md-to-pdf --config-file ~/.config/md2pdf-config.json'
 
+  # Business MCP controls are maintained in ~/config and run on a remote host.
+  business() { "$HOME/config/business/run" "$@" }
+
   # cx: smart Claude CLI wrapper. Mirrors the routing in
   # web-ai-cli's server/claude-sdk.js so that running `cx` locally behaves
   # the same as the app:

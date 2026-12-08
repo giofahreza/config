@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  echo "Usage: business {start|stop|restart|status}" >&2
+  exit 2
+}
+
+action="${1:-}"
+case "$action" in
+  start|stop|restart|status) ;;
+  *) usage ;;
+esac
+[[ $# == 1 ]] || usage
+
+host="${BUSINESS_VM_HOST:-192.168.77.230}"
+source_file="$(dirname -- "$0")/vm-command"
+[[ -r "$source_file" ]] || { echo "Missing $source_file" >&2; exit 1; }
+
+exec ssh -tt "giofahreza@$host" "sudo bash -s -- $action" < "$source_file"

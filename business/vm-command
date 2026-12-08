@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Manage Sellbird and Google Maps Scraper MCP registrations on the remote host.
+set -euo pipefail
+
+usage() {
+  echo "Usage: business {start|stop|restart|status}" >&2
+  exit 2
+}
+
+case "${1:-}" in
+  start|stop|restart|status) ;;
+  *) usage ;;
+esac
+
+if (( EUID != 0 )); then
+  exec sudo -- "$0" "$@"
+fi
+
+has_server() {
+  python3 - "$1" "$2" <<'PY'
+import json
+import sys
+import tomllib
+from pathlib import Path
+
+client, name = sys.argv[1:]
+if client == "codex":
+    config = tomllib.loads(Path("/root/.codex/config.toml").read_text())
+    present = name in config.get("mcp_servers", {})
+else:
+    config = json.loads(Path("/root/.claude.json").read_text())
+    present = name in config.get("mcpServers", {})
+sys.exit(0 if present else 1)
+PY
+}
+
+register_codex() {
+  if ! has_server codex sellbird; then
+    codex mcp add sellbird --env SELLBIRD_HOME=/opt/sellbird -- \
+      /opt/sellbird/.venv/bin/python -P -m sellbird mcp
+  fi
+  if ! has_server codex google-maps-scraper; then
+    codex mcp add google-maps-scraper -- \
+      /usr/local/bin/google-maps-scraper-mcp -mcp \
+      -data-folder /var/lib/google-maps-scraper/mcp
+  fi
+}
+
+register_claude() {
+  if ! has_server claude sellbird; then
+    claude mcp add --transport stdio --scope user sellbird \
+      --env SELLBIRD_HOME=/opt/sellbird -- \
+      /opt/sellbird/.venv/bin/python -P -m sellbird mcp
+  fi
+  if ! has_server claude google-maps-scraper; then
+    claude mcp add --transport stdio --scope user google-maps-scraper -- \
+      /usr/local/bin/google-maps-scraper-mcp -mcp \
+      -data-folder /var/lib/google-maps-scraper/mcp
+  fi
+}
+
+unregister_client() {
+  local client="$1" name
+  for name in sellbird google-maps-scraper; do
+    if has_server "$client" "$name"; then
+      if [[ "$client" == codex ]]; then
+        codex mcp remove "$name"
+      else
+        claude mcp remove --scope user "$name"
+      fi
+    fi
+  done
+}
+
+stop_processes() {
+  pkill -TERM -f '^/opt/sellbird/.venv/bin/python -P -m sellbird mcp$' || true
+  pkill -TERM -f '^/usr/local/bin/google-maps-scraper-mcp -mcp -data-folder /var/lib/google-maps-scraper/mcp$' || true
+  pkill -TERM -f '^/usr/local/bin/google-maps-scraper-mcp -mcp-worker /var/lib/google-maps-scraper/mcp/' || true
+}
+
+status() {
+  local client name state
+  for client in codex claude; do
+    echo "$client registrations:"
+    for name in sellbird google-maps-scraper; do
+      if has_server "$client" "$name"; then
+        state=registered
+      else
+        state=not-registered
+      fi
+      printf '  %-20s %s\n' "$name" "$state"
+    done
+  done
+  printf '\nActive MCP processes:\n'
+  pgrep -af '^/opt/sellbird/.venv/bin/python -P -m sellbird mcp$' || echo '  none'
+  pgrep -af '^/usr/local/bin/google-maps-scraper-mcp -mcp(-worker)? /var/lib/google-maps-scraper/mcp' || echo '  none'
+}
+
+start() {
+  [[ -x /opt/sellbird/.venv/bin/python ]] || { echo 'Sellbird is not installed' >&2; exit 1; }
+  [[ -x /usr/local/bin/google-maps-scraper-mcp ]] || { echo 'Google Maps Scraper MCP is not installed' >&2; exit 1; }
+  register_codex
+  register_claude
+  echo "Business MCPs enabled for new Codex and Claude sessions."
+}
+
+stop() {
+  unregister_client codex
+  unregister_client claude
+  stop_processes
+  echo "Business MCP registrations removed and active MCP processes stopped."
+}
+
+case "${1:-}" in
+  start) start ;;
+  stop) stop ;;
+  restart) stop; start ;;
+  status) status ;;
+esac

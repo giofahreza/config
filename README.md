@@ -29,6 +29,11 @@ ln -sfnT "$HOME/config/codex" "$HOME/.codex"
 
 Git tracks only the hand-written files in `claude/` and `codex/` (settings, CLAUDE.md, hooks, custom skills, Codex `*.config.toml` and model catalogs). Credentials, history, sessions, databases, logs and caches stay local; see `.gitignore`.
 
+The `business` Zsh function uses SSH to manage the Sellbird and Google Maps
+Scraper MCP registrations on the configured remote host. Its runner and command
+source live in `business/`; override the host with `BUSINESS_VM_HOST`. The MCP
+applications remain installed on the VM.
+
 Hyprshell is launched with explicit paths to `~/config/hyprshell/config.toml` and `~/config/hyprshell/share`, so it does not need a `~/.config/hyprshell` symlink.
 
 The Linux desktop uses Hyprland 0.57.2 with the `hypr/hyprland.lua` entrypoint,
@@ -210,6 +215,7 @@ exec zsh
 - `zsh/.zshrc` - Zsh configuration with aliases and functions
 - `claude/` - Claude Code home (`~/.claude`): settings, CLAUDE.md, hooks, custom skills
 - `codex/` - Codex home (`~/.codex`): config profiles and model catalogs
+- `business/` - business MCP manager and SSH runner
 - `.gitignore` - Git ignore rules for secret files
 - `nvim/` - Neovim configuration (LazyVim based)
   - `lua/plugins/neo-tree.lua` - Neo-tree override that shows hidden files
@@ -234,6 +240,7 @@ exec zsh
 - `cc` - Claude Code with Anthropic API (requires secrets)
 - `c1-c9` - Codex agents
 - `cn <id>` - Codex agent by ID
+- `business {start|stop|restart|status}` - Control business MCPs on the configured host
 - `lg` - Lazygit
 
 ### Keybindings
