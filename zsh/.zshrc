@@ -66,70 +66,12 @@ if [[ -o interactive ]]; then
   # Pentest controls are maintained in ~/config and run on a remote host.
   pentest() { "$HOME/config/pentest/run" "$@" }
 
-  # cx: smart Claude CLI wrapper. Mirrors the routing in
-  # web-ai-cli's server/claude-sdk.js so that running `cx` locally behaves
-  # the same as the app:
-  #   - MiniMax-M3 / minimax-* → MiniMax provider (api.minimax.io/anthropic)
-  #   - everything else (opus / sonnet / haiku / default) → Claude subscription
-  #     (api.anthropic.com via OAuth or ANTHROPIC_API_KEY env)
-  #
-  # We pass --setting-sources project,local so the MiniMax env block in
-  # ~/.claude/settings.json (written by web-ai-cli for its own sessions)
-  # does not leak into direct `claude` invocations.
+  # cx: run Claude with project and local settings, excluding global settings.
   cx() {
-    local model=""
-    local args=()
-    while (( $# > 0 )); do
-      case "$1" in
-        --model|-m)
-          model="$2"
-          shift 2
-          ;;
-        --model=*)
-          model="${1#--model=}"
-          shift
-          ;;
-        -m=*)
-          model="${1#-m=}"
-          shift
-          ;;
-        *)
-          args+=("$1")
-          shift
-          ;;
-      esac
-    done
-
-    if [[ "${model:l}" == *minimax* ]]; then
-      local minimax_key
-      minimax_key=$(jq -r '.env.ANTHROPIC_API_KEY // empty' "$HOME/.claude/settings.json" 2>/dev/null)
-      if [[ -z "$minimax_key" ]]; then
-        minimax_key="${MINIMAX_API_KEY:-}"
-      fi
-      if [[ -z "$minimax_key" ]]; then
-        echo "MiniMax key not found in ~/.claude/settings.json or \$MINIMAX_API_KEY" >&2
-        return 1
-      fi
-
-      (
-        unset ANTHROPIC_AUTH_TOKEN \
-          ANTHROPIC_DEFAULT_OPUS_MODEL ANTHROPIC_DEFAULT_SONNET_MODEL \
-          ANTHROPIC_DEFAULT_HAIKU_MODEL ANTHROPIC_SMALL_FAST_MODEL
-        ANTHROPIC_BASE_URL="https://api.minimax.io/anthropic" \
-        ANTHROPIC_AUTH_TOKEN="$minimax_key" \
-        command claude \
-          --setting-sources project,local \
-          --dangerously-skip-permissions \
-          --model "$model" \
-          "${args[@]}"
-      )
-    else
-      command claude \
-        --setting-sources project,local \
-        --dangerously-skip-permissions \
-        ${model:+--model "$model"} \
-        "${args[@]}"
-    fi
+    command claude \
+      --setting-sources project,local \
+      --dangerously-skip-permissions \
+      "$@"
   }
 
   cox() {
@@ -273,37 +215,6 @@ if [[ -o interactive ]]; then
       ANTHROPIC_API_KEY="$IOGW_GATEWAY_KEY" \
       command claude --dangerously-skip-permissions "$@"
     )
-  }
-
-  cdps(){
-    if [[ -z "${DEEPSEEK_API_KEY:-}" ]]; then
-      echo "Set DEEPSEEK_API_KEY before using cglm." >&2
-      return 1
-    fi
-
-    IS_SANDBOX=1 \
-    ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic" \
-    ANTHROPIC_AUTH_TOKEN="${DEEPSEEK_API_KEY:-}" \
-    ANTHROPIC_MODEL="deepseek-v4-pro[1m]" \
-    ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek-v4-pro[1m]" \
-    ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-v4-pro[1m]" \
-    ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-v4-flash" \
-    CLAUDE_CODE_SUBAGENT_MODEL="deepseek-v4-flash" \
-    CLAUDE_CODE_EFFORT_LEVEL="max" \
-    claude --dangerously-skip-permissions "$@"
-  }
-
-  cglm() {
-    if [[ -z "${ANTHROPIC_BASE_URL:-}" || -z "${ANTHROPIC_API_KEY:-}" ]]; then
-      echo "Set ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY before using cglm." >&2
-      return 1
-    fi
-
-    IS_SANDBOX=1 \
-    ANTHROPIC_DEFAULT_HAIKU_MODEL="${ANTHROPIC_DEFAULT_HAIKU_MODEL:-glm-4.5-air}" \
-    ANTHROPIC_DEFAULT_SONNET_MODEL="${ANTHROPIC_DEFAULT_SONNET_MODEL:-glm-4.7}" \
-    ANTHROPIC_DEFAULT_OPUS_MODEL="${ANTHROPIC_DEFAULT_OPUS_MODEL:-glm-5.1}" \
-    claude --dangerously-skip-permissions "$@"
   }
 
   gh-personal() {
