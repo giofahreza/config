@@ -1,0 +1,3 @@
+interface:
+  display_name: "Endpoint to Implementation Plan"
+  short_description: "Plan app screens and navigation from API inventory"
