@@ -45,8 +45,8 @@ applications remain on the VM.
 
 Hyprshell is launched with explicit paths to `~/config/hyprshell/config.toml` and `~/config/hyprshell/share`, so it does not need a `~/.config/hyprshell` symlink.
 
-The Linux desktop uses Hyprland 0.57.2 with the `hypr/hyprland.lua` entrypoint,
-Hyprshell 4.10.10 at `~/.local/bin/hyprshell`, and Arch's `lua-socket` package.
+The Linux desktop uses Hyprland 0.57.2 with the `hypr/hyprland.lua` entrypoint
+and Hyprshell 4.10.10 at `~/.local/bin/hyprshell`.
 Start it with `start-hyprland -- --config ~/config/hypr/hyprland.lua`.
 The old `hyprland.conf` is retained for the previous compositor; do not use it
 with the upgraded desktop. nwg-displays writes `monitors.lua` (used by the Lua
@@ -62,12 +62,14 @@ systemctl --user daemon-reload
 ```
 
 The Lua session runs `scripts/start-hyprshell`, which imports the session
-environment and restarts this service. Hyprshell registers its own press and
-release bindings. `hypr/hyprshell-ipc.lua` changes the transport for its switcher
-bindings to direct, ordered Unix socket writes. This avoids separate helper
-processes delivering Close before Open during fast taps. It uses a 10 ms socket
-timeout and preserves the held-Alt check on Tab release. This integration targets
-the pinned Alt+Tab configuration and Hyprshell 4.10.10; verify it when upgrading.
+environment and restarts this service. Hyprshell registers the Alt+Tab press and
+release bindings. `hypr/app-switcher.lua` replaces the Tab actions with direct
+app focus changes and tracks each app's last focused window across mapped
+windows and workspaces. Tab and Shift+Tab move through different apps while
+Command is held; releasing Command ends that cycle. On an empty workspace,
+switching starts with the most recently used running app. Command+grave retains
+its separate same-app window cycle. This integration targets the pinned
+Hyprshell 4.10.10 binding descriptions; verify it when upgrading.
 
 ### Linux desktop fonts and notifications
 

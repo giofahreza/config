@@ -1,7 +1,7 @@
 -- Hyprland 0.57+ Lua configuration. Toshy owns application shortcut translation.
 local home = assert(os.getenv("HOME"))
 dofile(home .. "/config/hypr/monitors.lua")
-dofile(home .. "/config/hypr/hyprshell-ipc.lua")
+dofile(home .. "/config/hypr/app-switcher.lua")
 
 for name, value in pairs({
     XCURSOR_THEME = "Adwaita", XCURSOR_SIZE = "24",
@@ -76,8 +76,8 @@ hl.bind("SUPER + D", hl.dsp.exec_cmd("fuzzel --config " .. home .. "/config/fuzz
 hl.bind("ALT + F4", hl.dsp.window.close())
 hl.bind("ALT + F10", hl.dsp.window.fullscreen_state({ internal = 1, client = 0, action = "toggle" }))
 
--- Hyprshell owns Alt+Tab and all of its release bindings, including Alt+grave.
--- Command+grave uses a private Toshy backend so the two never overwrite each other.
+-- Command+Tab switches apps directly. Command+grave uses a separate Toshy
+-- backend for cycling windows within the focused app.
 local function cycle_app_window(step)
     local active = hl.get_active_window()
     if not active then return end
