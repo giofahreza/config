@@ -1,0 +1,164 @@
+{
+  "_comment": "Worked example (story 3, 'Shift Dua Pagi'). Cue times come from the story's av-script / shot timeline. The API key is read from QWEN_API_KEY; never put it here. Model, host and mix settings have defaults in scripts/qwen_tts.py; add 'tts', 'realtime', 'mix' or 'host' keys only to override them. TTS Plus 'instruction' must be in the same language as the text.",
+  "duration_s": 80,
+  "speakers": {
+    "narrator": {
+      "engine": "tts",
+      "voice": "longanlingxin",
+      "note": "Female. Dedicated narrator voice. TTS Plus is used because it reads the Chinese names (Zhang, Gu Yan) correctly and verbatim; Realtime Plus switched to Chinese on them.",
+      "instruction": "Bicaralah dalam bahasa Indonesia dengan pelafalan baku. Seperti narator cerita: tenang, terukur, jelas, dengan ketegangan halus yang tertahan."
+    },
+    "lin": {
+      "engine": "tts",
+      "voice": "longanlufeng",
+      "note": "Male. Lin Wei, night-shift clerk (secretly Gu Yan). Mild, unhurried, kind.",
+      "instruction": "Bicaralah dalam bahasa Indonesia dengan pelafalan baku. Suara lembut, santai, dan tidak terburu-buru, seperti penjaga toko shift malam yang lelah tetapi ramah."
+    },
+    "su": {
+      "engine": "realtime",
+      "voice": "longanxiaoxin",
+      "note": "Female, a different timbre from the narrator. Su Qing, junior designer: exhausted, hungry, tense, holding back anger. Realtime Plus is a conversational model, so the instruction forces verbatim reading and every line is checked with speech recognition.",
+      "instruction": "You are a text-to-speech reader, not a conversational assistant. Read the user's text aloud in Indonesian (Bahasa Indonesia) with natural native pronunciation, exactly as written. Do not add, remove, rephrase, answer or comment on any word. Speak quietly, tired and tense, a young woman holding back her emotions."
+    },
+    "zhang": {
+      "engine": "tts",
+      "voice": "longanlufeng",
+      "note": "Male. The only male system voice, shared with Lin and Gu Yan, so Zhang is separated from Lin by delivery only.",
+      "instruction": "Bicaralah dalam bahasa Indonesia dengan pelafalan baku. Nada sombong, merasa berhak, singkat, tidak sabar, dingin dan menekan."
+    },
+    "guyan": {
+      "engine": "tts",
+      "voice": "longanlufeng",
+      "phone_filter": true,
+      "note": "Male. Gu Yan is Lin's real identity: same voice, dropping the gentle clerk cadence for absolute authority. Speakerphone band-pass applied in the mix.",
+      "instruction": "Bicaralah dalam bahasa Indonesia dengan pelafalan baku. Tenang, dingin, penuh wibawa mutlak, suara rendah dan tegas, tanpa emosi berlebihan."
+    }
+  },
+  "lines": [
+    {
+      "id": "n1",
+      "speaker": "narrator",
+      "start": 0.0,
+      "window_end": 11.8,
+      "text": "Jam dua dini hari di Shanghai. Di balik kasir toko yang sepi, Lin Wei menelusuri dana proyek Apex yang hilang."
+    },
+    {
+      "id": "l1",
+      "speaker": "lin",
+      "start": 12.3,
+      "window_end": 14.4,
+      "text": "Malam yang berat?"
+    },
+    {
+      "id": "s1",
+      "speaker": "su",
+      "start": 14.5,
+      "window_end": 19.5,
+      "text": "Besok presentasi. Mantou terakhir, kopi hitam."
+    },
+    {
+      "id": "s2",
+      "speaker": "su",
+      "start": 19.85,
+      "window_end": 23.6,
+      "text": "Maaf, gajiku belum masuk.",
+      "instruction_extra": "Very quiet, embarrassed and awkward."
+    },
+    {
+      "id": "l2",
+      "speaker": "lin",
+      "start": 23.75,
+      "window_end": 27.7,
+      "text": "Tak apa. Anggap saja sarapan."
+    },
+    {
+      "id": "n2",
+      "speaker": "narrator",
+      "start": 27.8,
+      "window_end": 33.0,
+      "text": "Su adalah desainer junior. Anggaran proyeknya membengkak."
+    },
+    {
+      "id": "l3",
+      "speaker": "lin",
+      "start": 33.1,
+      "window_end": 37.2,
+      "text": "Kamu diminta menyetujui spesifikasi material baru?",
+      "instruction": "Bicaralah dalam bahasa Indonesia dengan pelafalan baku. Pelan dan hati-hati, bertanya dengan tenang, penuh perhatian."
+    },
+    {
+      "id": "s3",
+      "speaker": "su",
+      "start": 37.25,
+      "window_end": 43.0,
+      "text": "Saya harus tanda tangan malam ini. Bahannya tidak aman."
+    },
+    {
+      "id": "s4",
+      "speaker": "su",
+      "start": 43.15,
+      "window_end": 47.0,
+      "text": "Ini yang harus saya tanda tangani.",
+      "instruction_extra": "Very quiet, resigned and under pressure."
+    },
+    {
+      "id": "n3",
+      "speaker": "narrator",
+      "start": 47.4,
+      "window_end": 49.6,
+      "text": "Mobil hitam berhenti."
+    },
+    {
+      "id": "n4",
+      "speaker": "narrator",
+      "start": 49.65,
+      "window_end": 53.5,
+      "text": "Zhang datang menagih tanda tangan."
+    },
+    {
+      "id": "z1",
+      "speaker": "zhang",
+      "start": 53.55,
+      "window_end": 57.8,
+      "text": "Su Qing, tandatangani berkasnya sebelum fajar.",
+      "instruction_extra": "Kalimat ini memuat nama Mandarin, tetapi seluruh kalimat tetap berbahasa Indonesia; baca kata persis seperti tertulis dan ucapkan nama dengan jelas."
+    },
+    {
+      "id": "n5",
+      "speaker": "narrator",
+      "start": 57.95,
+      "window_end": 64.2,
+      "text": "Lin ternyata Gu Yan, CEO Apex Holdings."
+    },
+    {
+      "id": "g1",
+      "speaker": "guyan",
+      "start": 64.3,
+      "window_end": 66.9,
+      "text": "Chen, batalkan rapat pagi."
+    },
+    {
+      "id": "g2",
+      "speaker": "guyan",
+      "start": 67.0,
+      "window_end": 73.7,
+      "text": "Panggil Zhang, wakil presiden pengadaan, serta tim audit. Lantai atas, setengah jam lagi.",
+      "instruction_extra": "Tempo bicara cukup cepat, lugas dan tegas, tanpa jeda panjang."
+    },
+    {
+      "id": "g3",
+      "speaker": "guyan",
+      "start": 73.75,
+      "window_end": 78.1,
+      "text": "Tunjuk Su Qing sebagai penjabat direktur revitalisasi kota. Sekarang.",
+      "instruction": "Bicaralah dalam bahasa Indonesia dengan pelafalan baku, sangat cepat dan lugas, tanpa jeda, nada tegas dan berwibawa."
+    },
+    {
+      "id": "n6",
+      "speaker": "narrator",
+      "start": 78.15,
+      "window_end": 80.0,
+      "text": "Audit dimulai."
+    }
+  ]
+}
