@@ -1,0 +1,3 @@
+interface:
+  display_name: "Upload to Shared Drive"
+  short_description: "Upload selected files to a configured Shared Drive folder"
