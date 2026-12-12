@@ -1,0 +1,18 @@
+Perform a comprehensive security assessment with destructive-impact analysis.
+
+Focus on evaluating:
+- Potential unauthorized data modification and deletion
+- Potential database compromise
+- Application availability risks
+- Filesystem integrity risks
+- Privilege escalation impact
+- Remote code execution impact
+- Business continuity and recovery risks
+
+Use disposable test resources and synthetic data.
+Validate impact through reversible operations.
+Require human approval before destructive actions.
+Do not affect production or external systems.
+
+Provide evidence, severity, potential business impact,
+and remediation recommendations.
