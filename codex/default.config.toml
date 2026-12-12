@@ -73,6 +73,21 @@ trust_level = "trusted"
 [projects."/home/dev/dev/io-workbench"]
 trust_level = "trusted"
 
+[projects."/home/giofahreza/dev/yow/careerops-mobile"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/yow/paperclipai-mobile"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/yow/infraops"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/yow/rexpocket"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/yow/animated-content-ai"]
+trust_level = "trusted"
+
 [notice.model_migrations]
 "gpt-5.4" = "gpt-5.6-terra"
 "gpt-5.5" = "gpt-6.1-sol"

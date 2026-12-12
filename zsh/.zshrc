@@ -269,8 +269,11 @@ if [[ -o interactive ]]; then
         ANTHROPIC_DEFAULT_OPUS_MODEL ANTHROPIC_DEFAULT_SONNET_MODEL \
         ANTHROPIC_DEFAULT_HAIKU_MODEL ANTHROPIC_SMALL_FAST_MODEL
       ANTHROPIC_BASE_URL="$gateway_base" \
-      ANTHROPIC_API_KEY="$IOGW_GATEWAY_KEY" \
-      command claude --dangerously-skip-permissions "$@"
+      ANTHROPIC_AUTH_TOKEN="$IOGW_GATEWAY_KEY" \
+      command claude \
+        --dangerously-skip-permissions \
+        --model "cod:gpt-6-luna" \
+        "$@"
     )
   }
 
@@ -370,7 +373,7 @@ fi
 
 # Strix via the IOGW OpenAI-compatible gateway
 if [[ -n "${IOGW_BASE_URL:-}" && -n "${IOGW_GATEWAY_KEY:-}" ]]; then
-    export STRIX_LLM="openai/min:Minimax-M3.1-Flash"
+    export STRIX_LLM="openai/cod:gpt-6-luna"
     export STRIX_API_TYPE="responses"
     export LLM_API_BASE="${IOGW_BASE_URL%/}"
     if [[ "$LLM_API_BASE" != */v1 ]]; then

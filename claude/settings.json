@@ -12,7 +12,7 @@
       "Artifact(action:delete)"
     ]
   },
-  "model": "sonnet",
+  "model": "cod:gpt-6-luna",
   "hooks": {
     "PreToolUse": [
       {
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/dev/config/agent-workflow/stop-gate.sh",
+            "command": "/home/giofahreza/config/agent-workflow/stop-gate.sh",
             "timeout": 600,
             "statusMessage": "Running requirement acceptance tests"
           }
