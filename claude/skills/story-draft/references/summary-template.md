@@ -13,8 +13,8 @@
 - **Resolusi target:** [Lebar × tinggi]
 - **Frame rate:** [Contoh: 30 fps]
 - **Durasi target:** [Menit:detik]
-- **Bahasa narasi:** [Bahasa]
 - **Bahasa dialog:** [Bahasa]
+- **Bahasa narasi:** [Hanya bila pengguna meminta narasi; jika tidak, tulis “Tidak ada narasi”]
 - **Bahasa teks layar dan caption:** [Bahasa]
 - **Target penonton:** [Kelompok penonton]
 - **Pendekatan produksi/render:** [Jika sudah diketahui]
@@ -90,7 +90,7 @@ Salin blok berikut untuk setiap adegan. Gunakan ID stabil seperti `S01`, `S02`. 
   2. [Beat berikutnya]
 - **Dialog yang harus dipertahankan:**
   - `[Nama/ID tokoh]: “[Kalimat persis]”`
-- **Narasi/voice-over yang harus dipertahankan:**
+- **Narasi/voice-over (hanya bila pengguna meminta narasi; jika tidak, hapus baris ini):**
   - `[Kalimat persis atau poin yang harus disampaikan]`
 - **Teks layar, caption, atau tulisan pada properti:**
   - `[Teks persis, waktu muncul, dan objek/tempat tampilnya]`
@@ -117,7 +117,7 @@ Salin blok berikut untuk setiap adegan. Gunakan ID stabil seperti `S01`, `S02`. 
 - **Desain karakter:** [Aturan bentuk, kostum, ekspresi, dan konsistensi]
 - **Desain lokasi dan properti:** [Aturan bentuk, warna, detail, dan tingkat keramaian]
 - **Arahan akting/performa:** [Cara tokoh bergerak, berbicara, dan menunjukkan emosi]
-- **Arah suara dan musik:** [Gaya narator, suara tokoh, ambience, SFX, musik, dan prioritas mix]
+- **Arah suara dan musik:** [Gaya suara tokoh (dan narator, hanya bila ada narasi), ambience, SFX, musik, dan prioritas mix]
 - **Referensi yang boleh diikuti:** [Tautan/path dan bagian yang menjadi acuan]
 - **Hal visual/audio yang harus dihindari:** [Contoh: gaya, efek, gestur, atau klise yang tidak sesuai]
 
@@ -147,7 +147,7 @@ Daftarkan aset yang sudah ada maupun yang perlu dicari atau dibuat. Gunakan ID s
 Gunakan bagian ini saat membuat empat dokumen produksi dari summary ini:
 
 1. **`asset-manifest.md`** harus mencatat ID aset, adegan penggunaannya, deskripsi/kegunaan, sumber atau brief pembuatan, provenance/lisensi/izin, dan status pengerjaan.
-2. **`av-script.md`** harus menyusun visual, narasi/dialog, audio, dan teks layar secara berurutan dengan timecode yang konsisten dengan durasi proyek.
+2. **`av-script.md`** harus menyusun visual, narasi/dialog, audio, dan teks layar secara berurutan dengan timecode yang konsisten dengan durasi proyek. Narasi hanya ditulis bila ada di summary.
 3. **`creative-brief-style-spec.md`** harus menyatukan tujuan cerita, penonton, nada, gaya visual, arahan tokoh, kamera, suara, kontinuitas, dan batasan produksi.
 4. **`scene-shot-timeline.md`** harus merinci adegan dan shot, waktu/durasi, framing/pergerakan kamera, blocking/aksi, serta cue audio, teks, cahaya, dan transisi.
 
@@ -156,7 +156,7 @@ Gunakan bagian ini saat membuat empat dokumen produksi dari summary ini:
 - Pertahankan fakta, dialog wajib, urutan cerita, dan batas adaptasi yang ditandai **Disetujui**.
 - Gunakan ID adegan, shot, tokoh, dan aset yang sama di semua dokumen.
 - Pastikan seluruh durasi shot menjumlah tepat ke durasi target. Jika timing belum disetujui, tandai sebagai usulan.
-- Pastikan dialog, narasi, caption, dan teks layar saling cocok serta memakai bahasa yang ditentukan.
+- Pastikan dialog, narasi (bila ada), caption, dan teks layar saling cocok serta memakai bahasa yang ditentukan.
 - Hubungkan setiap aset dalam timeline ke ID yang tercantum di manifest.
 - Jangan menyatakan lisensi, provenance, fakta cerita, atau detail produksi yang belum diketahui sebagai fakta. Tandai sebagai **Belum ditentukan** atau **Usulan**.
 - Jika ada informasi yang kurang, buat usulan dengan label yang jelas dan catat asumsi yang diperlukan; jangan diam-diam mengubah cerita.

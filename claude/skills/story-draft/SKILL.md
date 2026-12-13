@@ -28,7 +28,7 @@ The interview is a short dialogue, not a gate that requires every field to be us
 
 - Write only `<story-folder>/summary.md`. Do not create `asset-manifest.md`, `av-script.md`, `creative-brief-style-spec.md`, or `scene-shot-timeline.md` in this skill.
 - Do not generate, download, or render audio, images, models, or video.
-- Write in the language requested by the user. If none is specified, use the language of the user's brief and mark the language separately for narration, dialogue, and screen text when they differ.
+- Write in the language requested by the user. If none is specified, use the language of the user's brief and mark the language separately for dialogue and screen text (and for narration only if the user asked for it) when they differ.
 
 ## Choose the story folder
 
@@ -43,10 +43,10 @@ The interview is a short dialogue, not a gate that requires every field to be us
 2. Turn the premise into a complete, causally clear story with a hook, conflict, turning point, climax, and ending. Develop enough character motivation and scene action that a later production breakdown can stage the story without guessing its central events.
 3. Use the sections in this skill's `references/summary-template.md` to structure the story folder's `summary.md`. Replace all instructional placeholders with project-specific content. Do not leave empty bullets, blank tables, or template instructions in the final summary. For information that truly cannot be established, write `Belum ditentukan` and explain what depends on it.
 4. Give each character and scene a stable ID (`C01`, `S01`, and so on). List scenes in story order and describe visible action, location, participants, continuity, and the story information each beat conveys.
-5. Write proposed narration and dialogue as complete, speakable lines when the story needs speech. Identify the speaker, preserve any user-provided exact wording, and state whether new lines are proposed or fixed. Include required on-screen copy verbatim. Keep spoken facts, captions, and story events consistent.
+5. Tell the story through visible action and dialogue between characters. Write no narration or voice-over unless the user asked for it; because no narrator will explain anything, give every scene at least one visible beat that carries its story fact. Read `references/dialogue.md` before writing any line, then write the proposed dialogue as complete, speakable lines. Identify the speaker, preserve any user-provided exact wording, and state whether new lines are proposed or fixed. Include required on-screen copy verbatim. Keep spoken facts, captions, and story events consistent.
 6. Fill the visual, audio, audience, language, runtime, format, asset, licensing, and production-constraint fields as far as the brief supports. Label proposals and assumptions. Never invent asset ownership, source URLs, licenses, or factual claims. When an asset source is unknown, record what kind of asset is needed and mark its source/license as `Belum ditentukan`.
 7. Make the summary usable by `story-breakdown`: state a target runtime and technical format, or clearly mark them as proposals; include the intended style, cast, locations, required assets, exact story boundaries, and ordered scene beats. Include exact dialogue where the user has supplied it.
-8. Re-read the completed summary against the source and the user's answers. Resolve contradictions that can be resolved from the brief. Keep unresolved material conflicts visible; do not silently decide source facts or adaptation boundaries.
+8. Re-read the completed summary against the source and the user's answers. Resolve contradictions that can be resolved from the brief. Keep unresolved material conflicts visible; do not silently decide source facts or adaptation boundaries. Check every proposed line against the checks at the end of `references/dialogue.md` and rewrite the lines that fail.
 
 ## Writing rules
 
