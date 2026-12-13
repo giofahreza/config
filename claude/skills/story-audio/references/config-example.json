@@ -1,5 +1,5 @@
 {
-  "_comment": "Worked example (story 3, 'Shift Dua Pagi'). Cue times come from the story's av-script / shot timeline. The API key is read from QWEN_API_KEY; never put it here. Model, host and mix settings have defaults in scripts/qwen_tts.py; add 'tts', 'realtime', 'mix' or 'host' keys only to override them. TTS Plus 'instruction' must be in the same language as the text.",
+  "_comment": "Worked example (story 3, 'Shift Dua Pagi'). Cue times come from the story's av-script / shot timeline. IOGW_BASE_URL and IOGW_API_KEY are read from the environment; never put a URL or key here. Model and mix settings have defaults in scripts/qwen_tts.py; add 'tts', 'realtime' or 'mix' keys only to override them. TTS Plus 'instruction' must be in the same language as the text.",
   "duration_s": 80,
   "speakers": {
     "narrator": {

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Qwen Cloud TTS for a story video, driven by a JSON config (see references/config-example.json).
+"""Qwen Audio through IO Gateway for a story video (see references/config-example.json).
 
   qwen_tts.py generate --config C --work DIR [--only n1,s2]   render each line to DIR/raw/<id>.wav
   qwen_tts.py build    --config C --work DIR --out DIR        trim, level, place at cue times -> narration.mp3 / dialogue.mp3
 
 Fails closed: any problem ends the run with `AUDIO FAILED: <reason>` on stderr and a non-zero exit,
 and `build` leaves --out untouched unless every line fits its window. Callers must stop on a non-zero exit.
-Needs QWEN_API_KEY in the environment (never in the config) plus ffmpeg and ffprobe; realtime speakers also
-need the `websockets` package (>=15). The text of each line is sent to Qwen Cloud.
+Needs IOGW_BASE_URL and IOGW_API_KEY in the environment (never in the config) plus ffmpeg and ffprobe;
+realtime speakers also need the `websockets` package (>=15). Audio requests use the configured gateway account.
 """
 import argparse
 import asyncio
@@ -19,14 +19,14 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import wave
 from pathlib import Path
 
 DEFAULTS = {
-    "host": "token-plan.maas.qwencloudapi.com",
-    "tts": {"model": "qwen-audio-3.0-tts-plus", "format": "wav", "sample_rate": 24000},
-    "realtime": {"model": "qwen-audio-3.0-realtime-plus", "sample_rate": 24000},
+    "tts": {"model": "cmp:qwen-audio-3.0-tts-plus", "format": "wav"},
+    "realtime": {"model": "cmp:qwen-audio-3.0-realtime-plus", "sample_rate": 24000},
     "mix": {
         "loudnorm": "I=-17:TP=-1.5:LRA=11",
         "phone_filter": "highpass=f=260,lowpass=f=3500,equalizer=f=1400:t=q:w=1:g=2,volume=0.95",
@@ -49,7 +49,8 @@ def fail(msg):
 
 def load_config(path):
     cfg = json.loads(Path(path).read_text())
-    cfg.setdefault("host", DEFAULTS["host"])
+    if "host" in cfg:
+        fail("config field 'host' is no longer supported; set IOGW_BASE_URL in the environment")
     for k in ("tts", "realtime", "mix"):
         cfg[k] = {**DEFAULTS[k], **cfg.get(k, {})}
     for k in ("duration_s", "speakers", "lines"):
@@ -78,10 +79,31 @@ def load_config(path):
 
 
 def api_key():
-    k = os.environ.get("QWEN_API_KEY", "").strip()
+    k = os.environ.get("IOGW_API_KEY", "").strip()
     if not k:
-        fail("QWEN_API_KEY is not set in the environment")
+        fail("IOGW_API_KEY is not set in the environment")
     return k
+
+
+def gateway_base_url():
+    raw = os.environ.get("IOGW_BASE_URL", "").strip().rstrip("/")
+    if not raw:
+        fail("IOGW_BASE_URL is not set in the environment")
+    parsed = urllib.parse.urlsplit(raw)
+    if (parsed.scheme not in ("http", "https") or not parsed.netloc
+            or parsed.username or parsed.password or parsed.query or parsed.fragment):
+        fail("IOGW_BASE_URL must be an HTTP(S) gateway URL without credentials, query, or fragment")
+    return raw
+
+
+def gateway_websocket_base_url():
+    parsed = urllib.parse.urlsplit(gateway_base_url())
+    scheme = "wss" if parsed.scheme == "https" else "ws"
+    return urllib.parse.urlunsplit((scheme, parsed.netloc, parsed.path, "", ""))
+
+
+def gateway_model(model):
+    return model if model.startswith("cmp:") else f"cmp:{model}"
 
 
 def need_tools(cfg, calls_api=False):
@@ -111,13 +133,20 @@ def instruction_for(cfg, line):
     return f"{base} {line['instruction_extra']}" if line.get("instruction_extra") else base
 
 
-def post_json(url, body, label):
+def post_audio(url, body, label):
     data = json.dumps(body).encode()
     for attempt in range(4):
         req = urllib.request.Request(url, data=data, headers={
             "Authorization": f"Bearer {api_key()}", "Content-Type": "application/json"})
         try:
-            return json.load(urllib.request.urlopen(req, timeout=120))
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                content_type = resp.headers.get_content_type()
+                audio = resp.read()
+            if not (content_type.startswith("audio/") or content_type == "application/octet-stream"):
+                fail(f"{label}: gateway returned unexpected content type {content_type}")
+            if not audio:
+                fail(f"{label}: gateway returned empty audio")
+            return audio
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503) or attempt == 3:
                 fail(f"{label}: HTTP {e.code} {e.read().decode(errors='replace')[:200]}")
@@ -129,25 +158,22 @@ def post_json(url, body, label):
 
 def tts_line(cfg, line, out: Path):
     t, spk = cfg["tts"], cfg["speakers"][line["speaker"]]
-    resp = post_json(f"https://{cfg['host']}/api/v1/services/audio/tts/SpeechSynthesizer", {
-        "model": t["model"], "input": {
-            "text": line["text"], "voice": spk["voice"], "instruction": instruction_for(cfg, line),
-            "format": t["format"], "sample_rate": t["sample_rate"]}}, line["id"])
-    try:
-        audio_url = resp["output"]["audio"]["url"]
-    except (KeyError, TypeError):
-        fail(f"{line['id']}: no audio in response: {json.dumps(resp)[:200]}")
-    try:
-        urllib.request.urlretrieve(audio_url, out)  # signed URL, no key sent
-    except (urllib.error.URLError, TimeoutError) as e:
-        fail(f"{line['id']}: audio download failed: {e}")
+    audio = post_audio(f"{gateway_base_url()}/v1/audio/speech", {
+        "model": gateway_model(t["model"]),
+        "input": line["text"],
+        "voice": spk["voice"],
+        "instructions": instruction_for(cfg, line),
+        "response_format": t["format"],
+    }, line["id"])
+    out.write_bytes(audio)
 
 
 async def realtime_line(cfg, line, out: Path):
     import websockets
 
     r, spk = cfg["realtime"], cfg["speakers"][line["speaker"]]
-    url = f"wss://{cfg['host']}/api-ws/v1/realtime?model={r['model']}"
+    query = urllib.parse.urlencode({"model": gateway_model(r["model"])})
+    url = f"{gateway_websocket_base_url()}/v1/realtime?{query}"
     audio = bytearray()
     async with websockets.connect(url, additional_headers={"Authorization": f"Bearer {api_key()}"}, max_size=None) as ws:
         await asyncio.wait_for(ws.recv(), 60)  # session.created
