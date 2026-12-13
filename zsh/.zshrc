@@ -368,6 +368,9 @@ if [[ -o interactive ]] && command -v direnv >/dev/null 2>&1; then
   eval "$(direnv hook zsh)"
 fi
 
+# Keep CLI temporary files off the quota-limited /tmp tmpfs.
+export TMPDIR="$HOME/.cache/tmp"
+
 # strix
 [[ ! -d "$HOME/.strix/bin" ]] || export PATH="$HOME/.strix/bin:$PATH"
 
