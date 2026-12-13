@@ -418,3 +418,16 @@ if [[ -o interactive ]]; then
   unset _zsh_plugin_file
   unfunction _find_zsh_plugin
 fi
+
+asd(){
+  (
+    unset ANTHROPIC_AUTH_TOKEN \
+      ANTHROPIC_DEFAULT_OPUS_MODEL ANTHROPIC_DEFAULT_SONNET_MODEL \
+      ANTHROPIC_DEFAULT_HAIKU_MODEL ANTHROPIC_SMALL_FAST_MODEL
+    ANTHROPIC_BASE_URL="${IOGW_BASE_URL}/claude" \
+    ANTHROPIC_AUTH_TOKEN="${IOGW_GATEWAY_KEY}" \
+    command claude \
+      --dangerously-skip-permissions \
+      --model "cod:gpt-6-luna" \
+  )
+}
