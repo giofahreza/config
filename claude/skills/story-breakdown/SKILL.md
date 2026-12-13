@@ -66,8 +66,9 @@ Requirements:
 
 - Every spoken line has a unique cue ID, a stable speaker ID, exact text, numeric `start` and `window_end` values in seconds, and a timecode. These values must map directly to the `lines[].id`, `speaker`, `text`, `start`, and `window_end` fields in the Qwen config consumed by `story-audio`.
 - Set `duration_s` to the story's exact runtime in seconds. Use seconds as numeric values (for example `12.35`), not `MM:SS` strings, for the cue fields.
-- Give each cue a valid window: `0 <= start < window_end <= duration_s`. Schedule spoken lines in story order, with enough space for natural delivery and a breath before the next speaker. Avoid speech overlap unless the story explicitly requires it and the downstream config supports it.
+- Give each cue a valid window: `0 <= start < window_end <= duration_s`. Schedule spoken lines in story order. Avoid speech overlap unless the story explicitly requires it and the downstream config supports it.
 - Keep each line short enough to fit its window at a natural pace. Never shorten approved wording silently to make it fit. If a fixed line cannot fit the fixed runtime, label the timing or runtime proposal and report the conflict.
+- Pace every exchange from each line's estimated speech time, not from the free time around it. In the Qwen config `window_end` is the next speaker's cue, so slack inside a window becomes silence between speakers. Estimate speech seconds as `words ÷ 2.2` (at least 1.5 s) plus the length of any pause the performance note asks for; 2.2 words/s is the Qwen Indonesian pace measured on story 5, so re-measure for another language or voice. Set `window_end = start + estimate × 1.15 + 0.5`, and start the next line of the same exchange (same scene, speakers answering each other) at that `window_end`. The audible gap between turns then lands near 1 s (0.7–1.4 s), and the `story-audio` speed-up absorbs a line that runs a little long. A longer gap is a chosen beat (a reveal, a held look, a shot change), and the performance column says so.
 - Add a speaker-direction table defining role, character, vocal quality, delivery, pronunciation notes, and whether the same voice is intentionally shared. Write voice instructions in the language of that speaker's text so `story-audio` can use them for Qwen TTS. Keep narrator separate from character dialogue when the story calls for a narrator.
 - Captions must match spoken wording unless the summary explicitly requests adapted captions. Include their timing/line association and placement/safe-area rules. Keep signage, title cards, interface labels, and other non-spoken screen text distinct from captions.
 - If the story has no narration or dialogue, state explicitly: `No spoken cues; story-audio is not required.`
@@ -114,6 +115,7 @@ Before finishing, compare all four documents against the summary and each other:
 - Every scene and shot ID is stable and referenced consistently; every shot's asset IDs exist in the manifest.
 - Every spoken cue is verbatim across the AV script, captions, and timeline references; each cue has a valid speaker, numeric start, numeric window end, and enough room to speak.
 - The AV script's `duration_s` equals the timeline frame count divided by fps. Shot frame intervals cover the full runtime without accidental gaps or overlaps.
+- Within every exchange, the gap from a line's estimated end (`start + estimate`) to the next line's `start` is at most 2 s, unless the performance column marks it as a chosen beat. List the pairs that break this and fix them.
 - Every external source has a usable URL and verified license/provenance, or is explicitly blocked. Every custom asset has an implementation brief. No asset is falsely labeled as present.
 - Creative brief guardrails are not contradicted by shot actions, asset choices, or screen text.
 - Mark any generated line, timing, style choice, or asset design not explicitly fixed by the summary as **Usulan**.
@@ -125,3 +127,5 @@ If a mismatch is fixable from the summary, fix the documents. If it depends on a
 Write exactly the four named Markdown files in the story folder. Do not invoke `story-audio` or `story-video`, create the Qwen config, download sources, create project code, or render media.
 
 Report the four paths, runtime/frame-rate used, whether the AV cues are ready for `story-audio`, whether external/custom assets are specified for `story-video`, and any proposals or blockers. Do not claim a blocked item is ready.
+
+Also report the spoken share of the runtime (total estimated speech seconds ÷ `duration_s`) and the longest stretch with no spoken line. If tight turn timing leaves the spoken lines far short of a fixed runtime, do not widen turn gaps to fill it: report the shortfall as a conflict and propose either more lines, labelled **Usulan**, or a shorter runtime.
