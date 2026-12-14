@@ -13,7 +13,7 @@ Read this before writing or rewriting any spoken line. These stories are shown, 
 
 ## Check before saving
 
-Say each line aloud as that character, in that room, with that person in front of them. If it sounds like a caption, a trailer line or the author, rewrite it as what the person would actually say. Then cut every line the viewer would not miss.
+Say each line aloud as that character, in that room, with that person in front of them. If it sounds like a caption, a trailer line or the author, rewrite it as what the person would actually say. Then replace every line the viewer would not miss with a short turn that has a want behind it (a dodge, an interruption, a repeated word), so the total stays near the word budget in the story-draft skill.
 
 The voice engine must read these words. `story-audio` checks the spoken result with speech recognition; a word it garbles goes back to the user, so do not formalise a line silently to make it easier to read.
 
