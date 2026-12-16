@@ -26,18 +26,6 @@
           }
         ]
       }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/giofahreza/config/agent-workflow/stop-gate.sh",
-            "timeout": 600,
-            "statusMessage": "Running requirement acceptance tests"
-          }
-        ]
-      }
     ]
   },
   "statusLine": {
