@@ -58,4 +58,4 @@ After the points:
 
 Do not list Done items. If the user asks for the full list, give a short table of Source → Requirement → Status → Evidence. If nothing is missing, say so in one line with the count and what was checked.
 
-After the report, say that `work-do --ticket` can implement the Needed points, and that nothing was changed or posted.
+After the report, say that the Needed points must be captured in a populated requirements Markdown file (for example, with `work-plan`) and pass its path to `work-do --ticket`, and that nothing was changed or posted.

@@ -1,25 +1,23 @@
 ---
 name: work-do
 description: >-
-  Implement and validate requirements from a supplied work-breakdown result or
-  populated Markdown requirements file, using Codex's persistent goal workflow
-  to iterate on implementation and failures. Do not start without a requirement
-  document.
+  Implement and validate requirements from a populated Markdown requirements
+  file, using Codex's persistent goal workflow to iterate on implementation and
+  failures. Stop immediately when no valid requirements file is supplied.
 ---
 
 # Work do
 
-Implement the requirements in the supplied reference and keep working through implementation, validation, and fixes using Codex's persistent goal workflow. Use this skill only when the user supplies a requirement document or clearly points to a `work-breakdown` result in the current conversation.
+Implement the requirements in the supplied Markdown file and keep working through implementation, validation, and fixes using Codex's persistent goal workflow. A populated requirements Markdown file is mandatory for every run.
 
 ## Require a source of requirements
 
-Read `$ARGUMENTS` as the reference Markdown path and any additional constraints.
+Read `$ARGUMENTS` as the required requirements Markdown path and any additional constraints.
 
-- Accept a populated Markdown requirements file written by the user, or the immediately relevant `work-breakdown` result from the current conversation. When that result names a saved file, verify and read that file.
-- If the user clearly points to a complete breakdown in the conversation but it has no saved file, the breakdown itself may serve as the reference. Do not infer this from unrelated conversation history.
-- Do not choose an arbitrary repository document, Jira ticket, branch name, or code behavior as the requirement source. If no requirement document is supplied, stop before creating a goal, editing code, or running tests; ask for the file/result or offer to run `work-breakdown` first.
-- If the reference is missing, unreadable, empty, has no actionable requirements, or is ambiguous about the target scope, stop and ask for the needed information. Do not start implementation on assumptions.
-- Preserve source conflicts and unresolved questions from the breakdown. Implement requirements that are clear and independent; pause before making a decision that depends on disputed or incomplete requirements.
+- Require an explicit path to a populated Markdown requirements file in `$ARGUMENTS`. Read that file as the work scope. A `work-breakdown` result, ticket, review output, or conversation context alone does not satisfy this requirement.
+- Immediately stop if the path is absent, missing, unreadable, empty, contains no actionable requirements, or is ambiguous about the target scope. Do not inspect the repository, create or update a goal, edit code, or run checks. Ask the user to provide a valid requirements Markdown file; if none exists, offer to create one with `work-plan` first.
+- Do not choose an arbitrary repository document, Jira ticket, branch name, review output, or code behavior as the requirement source. Do not reconstruct a missing file from conversation history.
+- Preserve source conflicts and unresolved questions in the requirements file. Implement requirements that are clear and independent; pause before making a decision that depends on disputed or incomplete requirements.
 
 ## Start or continue the goal
 
@@ -27,7 +25,7 @@ Before editing code, inspect whether this session already has an active goal. If
 
 Create one bounded Codex goal for the reference, with an objective equivalent to:
 
-> Implement every actionable, undisputed requirement in `<reference-file-or-breakdown>`, following the repository's instructions and keeping changes in scope. Validate each requirement with appropriate tests or other observable checks, fix failures, and repeat until the requirements and checks pass. Pause and report if a source conflict, missing information, or unavailable environment prevents safe completion.
+> Implement every actionable, undisputed requirement in `<requirements-markdown-path>`, following the repository's instructions and keeping changes in scope. Validate each requirement with appropriate tests or other observable checks, fix failures, and repeat until the requirements and checks pass. Pause and report if a source conflict, missing information, or unavailable environment prevents safe completion.
 
 Use Codex's native persistent goal controls. In the CLI, the user-facing command is `/goal <objective>`; when a goal-management tool is available, use it to start or continue the goal. Do not run `goal` as a shell command or claim a goal is active unless the native goal control confirms it. If the feature is unavailable, stop and explain that the user can enable `features.goals` in Codex configuration or run `codex features enable goals`.
 

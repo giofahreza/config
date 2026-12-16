@@ -1,6 +1,6 @@
 ---
 name: work-child-manual-test
-description: Manually test an implementation against its requirements by really running it: Playwright MCP for frontend, curl for backend APIs, and the real command or trigger for CLIs, jobs and migrations. Called by work-do after implementing and by work-review; can also be run directly.
+description: "Manually test an implementation against its requirements by really running it: Playwright MCP for frontend, curl for backend APIs, and the real command or trigger for CLIs, jobs and migrations. Called by work-do after implementing and by work-review; can also be run directly."
 ---
 
 Run the changed behavior for real and report evidence. Arguments in $ARGUMENTS: optional extra instructions (for example a URL, an environment, "FE only").
@@ -9,8 +9,8 @@ Never report Passed without evidence you actually observed. If something cannot 
 
 ## 1. Targets
 Test targets, in this order of preference:
+- When called by `work-do`, use only the behavior and QA test cases in its supplied requirements Markdown file, for both `--ticket` and `--review`.
 - The in-scope requirements, acceptance criteria and the ticket's test cases (QA-TC rows: title, steps, expected) from `work-requirement`. Run test cases as written.
-- For `work-do --review`: the behavior each fixed finding concerns.
 - For `work-review`: the requirements the PR claims, plus the behavior the diff changes.
 If none of these are in the conversation, derive targets from the diff and say you did.
 

@@ -9,8 +9,8 @@ Never report Passed without evidence you actually observed. If something cannot 
 
 ## 1. Targets
 Test targets, in this order of preference:
+- When called by `work-do`, use only the behavior and QA test cases in its supplied requirements Markdown file.
 - The in-scope requirements, acceptance criteria and the ticket's test cases (QA-TC rows: title, steps, expected) from `work-requirement`. Run test cases as written.
-- For `work-do`: the behavior covered by the supplied requirements or work breakdown.
 - For `work-review`: the requirements the PR claims, plus the behavior the diff changes.
 If none of these are in the conversation, derive targets from the diff and say you did.
 

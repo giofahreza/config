@@ -1,44 +1,45 @@
 ---
 name: work-do
-description: Implement either the in-scope requirements from work-requirement (--ticket) or the validated findings from work-review (--review) with the smallest change, reusing and copying existing code and following CLAUDE.md. Always plans first and always manually tests afterwards. Manual only.
+description: Implement actionable requirements from a populated Markdown requirements file with the smallest change, reusing and copying existing code and following CLAUDE.md. Stop immediately when no valid requirements file is supplied. Always plans first and manually tests afterwards.
 disable-model-invocation: true
 ---
 
-Implement work gathered by an earlier skill. Arguments in $ARGUMENTS: one source flag, `--ticket` or `--review`, plus optional extra instructions (for example "FE only", "use dummy data", "skip tests").
+Implement the work recorded in a populated requirements Markdown file. `$ARGUMENTS` must include its path; optional `--ticket` or `--review` flags identify the kind of requirements, and additional instructions may follow.
 
 Goal: the smallest coherent change that covers the work list, written the way this project already writes code, as flat and inline as possible, with no helper or indirection that the work does not need. Nothing more. Plan mode is always used, for both sources, and every implementation is manually tested before the report (step 6).
 
-## 0. Pick the source and check preconditions
-- `--ticket`: the work list is the in-scope requirements from the `work-requirement` output in this conversation.
-- `--review`: the work list is the validated findings from the `work-review` output in this conversation.
-- Both flags: stop and ask the user to pick one.
-- No flag: use the latest of the two outputs in the conversation and write `Source: ticket requirements` or `Source: review findings` as the first line of the plan. If it is unclear (both exist and belong to a different ticket, PR or branch than the current checkout, or you cannot tell which is later), ask with AskUserQuestion. The plan approval in step 2 is the confirmation.
-- If the output for the chosen source is missing, stop and tell the user which skill to run first (`work-requirement` or `work-review`). Do not gather requirements or review the code yourself and do not start coding.
-- Confirm you are in the right repo and on the intended working branch (`git status`, `git branch --show-current`). Do not switch branches, commit or push unless the user asks.
+## 0. Require the Markdown source before doing anything else
+- `$ARGUMENTS` must include a path to a populated requirements Markdown file. The file must contain actionable in-scope requirements or accepted review findings. A `work-requirement` result, `work-review` result, ticket, PR, branch, code behavior, or conversation history alone does not satisfy this requirement.
+- The only preflight action is to check and read the supplied Markdown file to validate it. If the path is absent, missing, unreadable, empty, has no actionable requirements, or leaves the target scope ambiguous, stop immediately. Do not enter plan mode, inspect the repository, derive requirements from other sources, edit files, or run checks. Tell the user what is missing and ask them to provide a populated Markdown file; for ticket requirements, they can create one with `work-plan` first.
+- Use the supplied file as the authoritative work list. Conversation updates may clarify or narrow it, but do not use them to supply a missing file or silently expand its scope.
+- Both `--ticket` and `--review`: stop and ask the user to choose one. `--ticket`: interpret the file as ticket requirements. `--review`: interpret it as accepted review findings. If neither flag is given, infer the mode from the file only; if unclear, stop and ask.
+- For review mode, only findings recorded as accepted/actionable in the Markdown file are implemented. Items still awaiting validation or acceptance are not actionable. Do not gather requirements or review the code yourself to fill gaps in the file.
+- After the file passes these checks, enter plan mode before repository inspection. Confirm you are in the right repo and on the intended working branch (`git status`, `git branch --show-current`). Do not switch branches, commit or push unless the user asks.
 
 **Ticket source**
-- The in-scope requirements are the only work. Requirements marked out of scope, belonging to another sub-task, or "scope unclear" are not implemented; ask about "scope unclear" ones.
+- The in-scope requirements in the Markdown file are the only work. Requirements marked out of scope, belonging to another sub-task, or "scope unclear" are not implemented; stop and ask about "scope unclear" items before planning implementation.
 - Source conflicts and still-open questions that touch the work: do not implement the disputed part and do not guess. Tell the user which item is disputed and who to ask, and continue with the undisputed requirements only if the user says so.
 
 **Review source**
-- The work list is the validated state, not the raw review. Apply everything the user said since the review: drop findings they rejected or said to skip, use changed priorities and wording, include findings they added. Items still under Needs validation are not implemented. If you are unsure whether a finding was accepted, ask.
+- The work list is the accepted state recorded in the Markdown file, not raw review output. Items rejected, skipped, or still under Needs validation are not implemented. If a finding's acceptance or scope is unclear, stop and ask.
+- Apply explicit user updates since the Markdown file was written only when they clearly narrow or clarify an item. If they add or otherwise change the required scope, stop and ask the user to provide an updated requirements Markdown file before proceeding.
 - Findings that are not code changes (PR title, commit naming, empty PR description, base branch, anything that needs a decision) are not touched. List them as "skipped: not a code change".
 - Staleness: compare the review's "Reviewed commit" line with `git rev-parse HEAD`. If they differ, or the review was `--local` and the working tree may have changed since, say so in the plan and re-locate each finding by its code, not by line number. Drop a finding whose code is no longer there and say so.
 - `[PR]` and `[Local]` findings are both fixed in the working tree. Nothing is committed.
 - Work in priority order, P0 first. Fix each finding with the smallest change that resolves it, which is not necessarily the reviewer's suggested fix. Group findings that touch the same lines. A finding that a requirement is "Not implemented" is implemented like any requirement, with the same rules below.
 
 ## 1. Read before writing (always, in this order)
-Call `EnterPlanMode` before anything else (if its schema is not loaded, load it with ToolSearch `select:EnterPlanMode,ExitPlanMode`), so all exploration is read-only and nothing is edited before you approve a plan. A hook blocks file changes until this reading is done, so do it first and with the Read tool (not `cat`):
+After the requirements Markdown file passes the preconditions in step 0, call `EnterPlanMode` before inspecting the repository (if its schema is not loaded, load it with ToolSearch `select:EnterPlanMode,ExitPlanMode`), so all exploration is read-only and nothing is edited before you approve a plan. Read the requirements Markdown file and then:
 1. **Every CLAUDE.md that applies**: the repo root one and any in directories you will touch. Follow them exactly; they decide scope, structure and what not to do.
 2. **Style, tooling and contribution docs** that exist: `.editorconfig`, eslint/prettier/ruff/golangci/tsconfig, lint and test scripts in `package.json`/`Makefile`, and `CONTRIBUTING.md` and the README's development section. Rules in CLAUDE.md and lint config win over the granularity rules in step 3 if they conflict (say so in the plan); a general sentence in CONTRIBUTING or the README does not.
 3. **Existing code to reuse or copy.** Search the codebase before designing anything: grep for similar function, component, hook, util, constant, endpoint, i18n key and test names, and for the strings and fields in the work list. Find (a) whole units that already do the job or a distinct part of it (a component, hook, thunk, handler, endpoint, or util with its own purpose; not fragments to stitch together), and (b) the closest existing implementation of the same kind of thing (a similar component, page, thunk/store, endpoint, handler, migration, or test). Read both fully, plus the neighbours of every file you will edit. For the review source, also read the code around each finding.
-4. **The data contract**: the request/response shape from the ticket, PRD, design artifact, `api-contract/` or backend code if present.
+4. **The data contract**: the request/response shape recorded in the requirements Markdown file, PRD, design artifact, `api-contract/` or backend code if present.
 5. **Where each kind of logic lives in this repo.** For each kind you will write (validation, business rule, data access, request/response mapping), find the closest existing example and note which layer or package holds it, which validation library it uses, and how long and how nested its functions are. New code goes in the same layer and uses the same library.
 
 In a large repo you may delegate the searching to an `Explore` subagent (find the closest existing implementation, the style config, the contract) to keep this context small. The hook only counts Read calls made in this main session, so after the subagent reports, Read the CLAUDE.md files and the 1 to 3 reference files it names yourself. Never rely on the subagent's summary of CLAUDE.md or style.
 
 ## 2. Plan, then get approval (mandatory)
-Write a short plan that starts with the `Source:` line. Use a table: for the ticket source, requirement → file(s) → smallest change → reuse; for the review source, finding (priority, file:line) → file(s) → smallest fix → reuse. "Reuse" is what existing function or code it calls or is copied from, with file:line. Add the tests you will add, how you will manually test it (how the app is run, which local environment, and the scenarios from step 6), any dummy data and why, and the items you will not change (already satisfied, skipped as not code, dropped as stale or out of scope). Add two lines:
+Write a short plan that starts with the `Source:` line. Use a table: for the ticket source, requirement → file(s) → smallest change → reuse; for the review source, finding (priority, file:line) → file(s) → smallest fix → reuse. "Reuse" is what existing function or code it calls or is copied from, with file:line. Derive the work list from the supplied Markdown file. Add the tests you will add, how you will manually test it (how the app is run, which local environment, and the scenarios from step 6), any dummy data and why, and the items you will not change (already satisfied, skipped as not code, dropped as stale or out of scope). Add two lines:
 - **New functions**: each new function with its layer and its number of callers. A function with one caller needs a reason that step 3 allows, otherwise it is written inline.
 - **Indirection**: each new callback, closure that writes to outer state, function-typed parameter, or interface with one implementation, with the reason from step 3 that allows it (repo idiom, the callee controls when it runs, import cycle) and the simpler option you considered; write `none` if there is none.
 Check each row:
@@ -87,7 +88,7 @@ Check whether the dependency really is missing before deciding (search `api-cont
 Say in the report exactly what is real and what is dummy.
 
 ## 5. Tests and checks
-- Add or update focused tests only where they prove a requirement or a fix, or prevent a likely regression, in the project's existing test style. Do not write tests that merely mirror the implementation. For the ticket source, use the ticket's test cases (from work-requirement) as the source for what to cover when present.
+- Add or update focused tests only where they prove a requirement or a fix, or prevent a likely regression, in the project's existing test style. Do not write tests that merely mirror the implementation. Use the QA test cases recorded in the requirements Markdown file as the source for what to cover when present.
 - Run the most targeted relevant test, typecheck and lint for the files you changed. Run the full suite only if targeted checks are not enough. If something cannot run (missing install, broken lock file), say so; do not claim it passed.
 
 ## 6. Manual test (always)
