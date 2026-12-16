@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Start Day"
+  short_description: "Jira morning brief with ticket status and QA feedback"
+  default_prompt: "Use $work-start-day to list my assigned undone Jira tickets for today."

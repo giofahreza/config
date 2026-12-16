@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work Do"
+  short_description: "Implement and validate requirements from a Markdown file"
+  default_prompt: "Use $work-do with ./KEY.md to implement and validate every listed requirement."
