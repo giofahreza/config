@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/home/giofahreza/.codex/mcp-playwright/node_modules/@playwright/mcp/cli.js",
+        "--browser",
+        "chrome",
+        "--executable-path",
+        "/home/giofahreza/.cache/puppeteer/chrome/linux-146.0.7680.76/chrome-linux64/chrome",
+        "--no-sandbox",
+        "--image-responses",
+        "omit",
+        "--headless"
+      ]
+    },
+    "google-maps-scraper": {
+      "type": "stdio",
+      "command": "/home/giofahreza/.local/bin/google-maps-scraper-mcp",
+      "args": [
+        "-mcp",
+        "-data-folder",
+        "/home/giofahreza/.local/share/google-maps-scraper/mcp"
+      ],
+      "env": {}
+    },
+    "scrapling": {
+      "type": "http",
+      "url": "https://scrapling.qif.us/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SCRAPLING_QIF_AUTH_TOKEN}"
+      }
+    },
+    "sheets": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "/home/giofahreza/config/claude/mcp/sheets_mcp_proxy.py"
+      ],
+      "env": {}
+    }
+  }
+}

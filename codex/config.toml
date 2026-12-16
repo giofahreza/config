@@ -292,6 +292,10 @@ bearer_token_env_var = "SCRAPLING_QIF_AUTH_TOKEN"
 [mcp_servers.google-maps-scraper]
 command = "/home/giofahreza/.local/bin/google-maps-scraper-mcp"
 args = ["-mcp", "-data-folder", "/home/giofahreza/.local/share/google-maps-scraper/mcp"]
+
+[mcp_servers.sheets]
+url = "https://sheetsmcp.googleapis.com/mcp/v1"
+http_headers_helper = "python3 -c 'import json,subprocess; t=subprocess.check_output([\"gcloud\",\"auth\",\"print-access-token\"],text=True).strip(); p=subprocess.check_output([\"gcloud\",\"config\",\"get-value\",\"project\"],text=True,stderr=subprocess.DEVNULL).strip(); print(json.dumps({\"Authorization\":\"Bearer \"+t,\"X-Goog-User-Project\":p}))'"
 # ~/.codex/config.toml
 [model_providers.aiproxy]
 name = "IO Gateway"

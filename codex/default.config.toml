@@ -88,6 +88,18 @@ trust_level = "trusted"
 [projects."/home/giofahreza/dev/yow/animated-content-ai"]
 trust_level = "trusted"
 
+[projects."/home/giofahreza/dev/klik/onboarding"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/klik/nimbus"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/klik/Users-Portal"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/klik"]
+trust_level = "trusted"
+
 [notice.model_migrations]
 "gpt-5.4" = "gpt-5.6-terra"
 "gpt-5.5" = "gpt-6.1-sol"
