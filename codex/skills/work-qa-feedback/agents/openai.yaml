@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work QA Feedback"
+  short_description: "Your unresolved Jira QA feedback and next steps"
+  default_prompt: "Use $work-qa-feedback to review the QA feedback on <ticket> assigned to me."
