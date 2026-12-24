@@ -1,5 +1,5 @@
 ---
-name: story-video
+name: vid-story-do
 description: Build a Remotion video from a story folder, reading every markdown file first. Manual only.
 argument-hint: <story-folder, e.g. ./story/1> [extra notes]
 disable-model-invocation: true
@@ -10,15 +10,21 @@ Create the Remotion video for the story folder in $ARGUMENTS. The markdown files
 ## 1. Read everything first
 
 - List every `*.md` in the folder, recursively. The set differs per story (briefs, timelines, scripts, asset manifest, choreography, review reports, workflow state), so never rely on a fixed list.
+- Also read `story/defaults.md` (one level above the story folder). The story's own files win over it.
 - Read each file in full with the Read tool. No skimming, `head` or grep.
 - Before any other action, write a short checklist in your reply: format (size, fps, duration), scenes with timings, characters, assets with their source URLs, audio and captions, style rules, and anything the files say not to do. If files conflict, say which one you follow and why.
 
-## 2. Make the audio first
+## 2. Make the audio and timing first
 
-- If the md has spoken lines (narration or dialogue), invoke the `story-audio` skill with the Skill tool, passing the story folder. Do this before the assets and the build, so a broken audio path costs nothing.
-- If `story-audio` stops or reports any failure, stop the whole task here: no asset download, build, render or upload. Report its failure and wait for the user. No other TTS engine, no silent video, no stems from earlier runs.
-- If an md names a different TTS engine or voice, still use `story-audio`; the user chose Qwen Cloud for this skill, so that is approved. The md's lines, cue times and speaker roles stay the spec. List the engine difference as a deviation in step 5.
-- If the md has no spoken lines, skip this step and say so.
+Invoke the child skills with the Skill tool, passing the story folder. Do this before the assets and the build, so a broken audio path costs nothing. Resume from what already exists; never regenerate clips that still match their lines and voices.
+
+1. **Cue times exist** (`production.md`, or an older story's `av-script.md` / shot timeline): invoke `vid-story-child-audio`; it makes any missing clips and builds the stems at those times. Go to step 3.
+2. **No clips yet** (only `summary.md`): invoke `vid-story-child-audio` to generate the clips and `tts/work/preview.mp3`. Then **stop**: ask the user to play the preview once to someone who does not know the story and report the retelling. Do not continue until the user answers or says to skip the test.
+3. **Clips exist, no cue times:** once the listening test is answered or skipped, invoke `vid-story-child-breakdown`; it writes `production.md` and builds the stems. If a listener misread the story, stop and send the user to `vid-story-draft`. Then read `production.md` and complete the step 1 checklist.
+
+- If a child stops or reports any failure, stop the whole task here: no asset download, build, render or upload. Report its failure and wait for the user. No other TTS engine, no silent video, no stems from earlier runs.
+- If an md names a different TTS engine or voice, still use `vid-story-child-audio`; the user chose Qwen Cloud for this skill, so that is approved. The md's lines, cue times and speaker roles stay the spec. List the engine difference as a deviation in step 5.
+- If the story has no spoken lines, skip the audio; `vid-story-child-breakdown` still writes `production.md`.
 
 ## 3. Get the assets from their sources
 
@@ -30,8 +36,9 @@ Create the Remotion video for the story folder in $ARGUMENTS. The markdown files
 ## 4. Build
 
 - Invoke the `remotion-create` skill with the Skill tool, passing `<story-folder>/remotion` as the project location. Follow it and the skills it points to. Keep Studio open.
-- Once the project exists, copy only the needed assets into its `public/`, and `<story-folder>/tts/out/narration.mp3` and `dialogue.mp3` (from step 2) into `public/audio/`.
+- Once the project exists, copy only the needed assets into its `public/`, and `<story-folder>/tts/out/narration.mp3` and `dialogue.mp3` (from step 2, whichever exist) into `public/audio/`.
 - Use the technique, characters, timings, audio and captions the md specifies.
+- A line in `tts/qwen-tts.config.json` with a `caption` key shows that as its caption; `text` is only what the voice reads. The composition length comes from `duration_s`, not a fixed number.
 
 ## 5. Verify before reporting
 

@@ -2,7 +2,10 @@
 """Qwen Audio through IO Gateway for a story video (see references/config-example.json).
 
   qwen_tts.py generate --config C --work DIR [--only n1,s2]   render each line to DIR/raw/<id>.wav
+  qwen_tts.py preview  --config C --work DIR                  join the clips in line order -> DIR/preview.mp3 and durations.json
   qwen_tts.py build    --config C --work DIR --out DIR        trim, level, place at cue times -> narration.mp3 / dialogue.mp3
+
+generate and preview work before cue times exist; only build needs duration_s, start and window_end.
 
 Fails closed: any problem ends the run with `AUDIO FAILED: <reason>` on stderr and a non-zero exit,
 and `build` leaves --out untouched unless every line fits its window. Callers must stop on a non-zero exit.
@@ -47,13 +50,13 @@ def fail(msg):
     raise AudioFailed(msg)
 
 
-def load_config(path):
+def load_config(path, timed=True):
     cfg = json.loads(Path(path).read_text())
     if "host" in cfg:
         fail("config field 'host' is no longer supported; set IOGW_BASE_URL in the environment")
     for k in ("tts", "realtime", "mix"):
         cfg[k] = {**DEFAULTS[k], **cfg.get(k, {})}
-    for k in ("duration_s", "speakers", "lines"):
+    for k in (("duration_s",) if timed else ()) + ("speakers", "lines"):
         if not cfg.get(k):
             fail(f"config is missing '{k}'")
     for name, spk in cfg["speakers"].items():
@@ -69,9 +72,9 @@ def load_config(path):
             fail(f"{i}: unknown speaker {ln.get('speaker')!r}")
         if not str(ln.get("text", "")).strip():
             fail(f"{i}: empty text")
-        if not 0 <= ln.get("start", -1) < ln.get("window_end", -1) <= cfg["duration_s"]:
+        if timed and not 0 <= ln.get("start", -1) < ln.get("window_end", -1) <= cfg["duration_s"]:
             fail(f"{i}: needs 0 <= start < window_end <= duration_s")
-    ordered = sorted(cfg["lines"], key=lambda ln: ln["start"])
+    ordered = sorted(cfg["lines"], key=lambda ln: ln["start"]) if timed else []
     for a, b in zip(ordered, ordered[1:]):
         if a["window_end"] > b["start"]:
             fail(f"{a['id']} window_end {a['window_end']} runs into {b['id']} start {b['start']}")
@@ -230,20 +233,46 @@ def generate(cfg, work: Path, only):
     print("GENERATE OK", flush=True)
 
 
+def trim_clip(work: Path, line):
+    raw = work / "raw" / f"{line['id']}.wav"
+    if not raw.exists():
+        fail(f"{line['id']}: no generated clip at {raw}; run generate first")
+    trim = work / "norm" / f"{line['id']}.trim.wav"
+    trim.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", TRIM, "-ar", "44100", "-ac", "1", str(trim)])
+    d = duration(trim)
+    if d < MIN_CLIP_S:
+        fail(f"{line['id']}: nothing left after trimming silence ({d:.2f}s)")
+    return trim, d
+
+
+def preview(cfg, work: Path, gap=0.6):
+    need_tools(cfg)
+    cmd, fc, labels, durations, at = ["ffmpeg", "-y", "-v", "error"], [], [], {}, 0.0
+    for i, line in enumerate(cfg["lines"]):
+        clip, d = trim_clip(work, line)
+        cmd += ["-i", str(clip)]
+        extra = f",{line['af']}" if line.get("af") else ""
+        fc.append(f"[{i}:a]loudnorm={cfg['mix']['loudnorm']},aresample=44100{extra},adelay={int(round(at * 1000))}:all=1[a{i}]")
+        labels.append(f"[a{i}]")
+        durations[line["id"]] = round(d, 2)
+        print(f"{line['id']:3} {line['speaker']:8} {d:5.2f}s")
+        at += d + gap
+    fc.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0[out]")
+    out = work / "preview.mp3"
+    run(cmd + ["-filter_complex", ";".join(fc), "-map", "[out]", "-c:a", "libmp3lame", "-q:a", "2", str(out)])
+    (work / "durations.json").write_text(json.dumps(durations, indent=1))
+    print(f"spoken {sum(durations.values()):.1f}s in {len(durations)} lines\nPREVIEW OK: {out}", flush=True)
+
+
 def build(cfg, work: Path, out_dir: Path):
     need_tools(cfg)
     mix, norm, total = cfg["mix"], work / "norm", cfg["duration_s"]
     norm.mkdir(parents=True, exist_ok=True)
     report, clips = [], {}
     for line in cfg["lines"]:
-        raw = work / "raw" / f"{line['id']}.wav"
-        if not raw.exists():
-            fail(f"{line['id']}: no generated clip at {raw}; run generate first")
-        trim, dest = norm / f"{line['id']}.trim.wav", norm / f"{line['id']}.wav"
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", TRIM, "-ar", "44100", "-ac", "1", str(trim)])
-        d, note = duration(trim), ""
-        if d < MIN_CLIP_S:
-            fail(f"{line['id']}: nothing left after trimming silence ({d:.2f}s)")
+        trim, d = trim_clip(work, line)
+        dest, note = norm / f"{line['id']}.wav", ""
         limit = line["window_end"] - line["start"] - mix["gap_after_line_s"]
         af = []
         if d > limit and d / limit <= mix["max_speedup"]:
@@ -252,6 +281,8 @@ def build(cfg, work: Path, out_dir: Path):
         af += [f"loudnorm={mix['loudnorm']}", "aresample=44100", "aformat=channel_layouts=mono"]
         if cfg["speakers"][line["speaker"]].get("phone_filter"):
             af.append(mix["phone_filter"])
+        if line.get("af"):  # per-line level or muffle, after loudnorm so it survives
+            af.append(line["af"])
         run(["ffmpeg", "-y", "-v", "error", "-i", str(trim), "-af", ",".join(af), "-ar", "44100", "-ac", "1", str(dest)])
         clips[line["id"]] = dest
         report.append({"id": line["id"], "speaker": line["speaker"], "start": line["start"], "dur": round(d, 2),
@@ -298,15 +329,21 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
     g.add_argument("--only")
+    v = sub.add_parser("preview")
     b = sub.add_parser("build")
     b.add_argument("--out", required=True)
-    for s in (g, b):
+    for s in (g, v, b):
         s.add_argument("--config", required=True)
         s.add_argument("--work", required=True)
     a = p.parse_args()
     try:
-        cfg = load_config(a.config)
-        generate(cfg, Path(a.work), a.only) if a.cmd == "generate" else build(cfg, Path(a.work), Path(a.out))
+        cfg = load_config(a.config, timed=a.cmd == "build")
+        if a.cmd == "generate":
+            generate(cfg, Path(a.work), a.only)
+        elif a.cmd == "preview":
+            preview(cfg, Path(a.work))
+        else:
+            build(cfg, Path(a.work), Path(a.out))
     except AudioFailed as e:
         sys.exit(f"AUDIO FAILED: {e}")
     except Exception as e:  # network, websocket, timeout, bad JSON: all stop the run

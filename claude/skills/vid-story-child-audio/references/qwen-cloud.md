@@ -18,10 +18,10 @@ The gateway may apply API-key scope, quota and budget limits to these requests.
 | `realtime` (WebSocket) | `cmp:qwen-audio-3.0-realtime-plus` | `longanqian`, `longanlingxin`, `longanlingxi`, `longanxiaoxin`, `longanlufeng` (by pitch only `longanlufeng` is male) | A conversational model. Can answer, translate or switch language instead of reading, and differs between runs. Use it only for a speaker that needs a third voice timbre. Sent to `/v1/realtime`. |
 
 The script accepts model IDs with or without the `cmp:` prefix and adds the prefix when needed. The
-gateway currently supports these exact Qwen Audio 3.0 models for these routes. So a story has at most
-three distinct voices (narrator female, one male, one more female via Realtime).
-Speakers that share a voice (every male character shares `longanlufeng`) are told apart by `instruction`
-and `instruction_extra` only. Say so in the report.
+gateway currently supports these exact Qwen Audio 3.0 models for these routes. Those are the system voices. The TTS model also
+accepts base voices (`qwen-audio-3.0-tts-plus-<name>`), listed by age and mood in the project's `qwen-voices.md`;
+prefer them so each character has its own. Speakers that share a voice are told apart by `instruction` and
+`instruction_extra` only. Say so in the report.
 
 ## Rules that came from real runs
 
@@ -53,4 +53,4 @@ never calls a Qwen Cloud media hostname directly.
 See `config-example.json`. Per line: `id`, `speaker`, `start` (cue second), `window_end` (the next speaker's
 cue or the end of the shot), `text` (exactly the spoken line), optional `instruction` (replaces the speaker's) and
 `instruction_extra` (appended). A speaker named `narrator` goes to `narration.mp3`; every other speaker goes to
-`dialogue.mp3`. `phone_filter: true` on a speaker applies a speakerphone band-pass.
+`dialogue.mp3`. `phone_filter: true` on a speaker applies a speakerphone band-pass. Optional per-line `caption` holds the approved words when `text` carries extra sounds for the voice; captions use `caption` when present. Optional per-line `af` is an ffmpeg audio filter applied after loudness normalising, for a whisper, shout or muffled voice (`volume=-6dB,lowpass=f=1800`); without it every line comes out equally loud.
