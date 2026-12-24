@@ -1,0 +1,14 @@
+{
+  "speakers": {
+    "narrator": {
+      "engine": "tts",
+      "voice": "longanlingxin",
+      "instruction": "Bicaralah dalam bahasa Indonesia sehari-hari dengan logat penutur asli. Seperti teman yang antusias menceritakan hal menarik: hangat, penasaran, jelas, tidak terburu-buru."
+    }
+  },
+  "mix": { "loudnorm": "I=-15:TP=-1.5:LRA=11" },
+  "lines": [
+    { "id": "n001", "speaker": "narrator", "text": "Coba lihat ke luar jendela sekarang." },
+    { "id": "n002", "speaker": "narrator", "text": "Semua itu baru ada dalam seratus tahun terakhir.", "caption": "Semua itu baru ada dalam 100 tahun terakhir." }
+  ]
+}
