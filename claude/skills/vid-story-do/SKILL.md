@@ -14,6 +14,8 @@ Create the Remotion video for the story folder in $ARGUMENTS. The markdown files
 - Read each file in full with the Read tool. No skimming, `head` or grep.
 - Before any other action, write a short checklist in your reply: format (size, fps, duration), scenes with timings, characters, assets with their source URLs, audio and captions, style rules, and anything the files say not to do. If files conflict, say which one you follow and why.
 
+A `summary.md` that says only `onprogress` is a draft still being written: treat it as missing and stop.
+
 ## 2. Make the audio and timing first
 
 Invoke the child skills with the Skill tool, passing the story folder. Do this before the assets and the build, so a broken audio path costs nothing. Resume from what already exists; never regenerate clips that still match their lines and voices.

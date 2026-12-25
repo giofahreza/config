@@ -1,0 +1,26 @@
+{
+  "name": "di-kebun-hijau",
+  "title": "Di Kebun Hijau",
+  "goodbye": "Dadah!",
+  "bpm": 116,
+  "transpose": 2,
+  "intro_bars": 2,
+  "outro_bars": 2,
+  "lines": {
+    "ada_kucing": {"words": [["Ada", 2], ["kucing", 2], ["di", 1], ["sana", 2]], "syllables": [["", "a", "", 67, 1], ["d", "a", "", 67, 1], ["k", "u", "", 69, 1], ["ch", "i", "ng", 69, 1], ["d", "i", "", 64, 1], ["s", "a", "", 65, 1], ["n", "a", "", 67, 1.5]]},
+    "call_kucing": {"words": [["meong", 2], ["meong", 2], ["meong", 2]], "syllables": [["m", "e", "", 67, 1], ["", "o", "ng", 64, 1], ["m", "e", "", 65, 1], ["", "o", "ng", 62, 1], ["m", "e", "", 64, 1], ["", "o", "ng", 60, 2.5]]},
+    "ada_anjing": {"words": [["Ada", 2], ["anjing", 2], ["di", 1], ["sana", 2]], "syllables": [["", "a", "", 67, 1], ["d", "a", "", 67, 1], ["", "a", "n", 69, 1], ["dj", "i", "ng", 69, 1], ["d", "i", "", 64, 1], ["s", "a", "", 65, 1], ["n", "a", "", 67, 1.5]]},
+    "call_anjing": {"words": [["guk", 1], ["guk", 1], ["guk", 1], ["guk", 1], ["guk", 1], ["guk", 1]], "syllables": [["g", "u", "k", 67, 1], ["g", "u", "k", 64, 1], ["g", "u", "k", 65, 1], ["g", "u", "k", 62, 1], ["g", "u", "k", 64, 1], ["g", "u", "k", 60, 2.5]]},
+    "ada_sapi": {"words": [["Ada", 2], ["sapi", 2], ["di", 1], ["sana", 2]], "syllables": [["", "a", "", 67, 1], ["d", "a", "", 67, 1], ["s", "a", "", 69, 1], ["p", "i", "", 69, 1], ["d", "i", "", 64, 1], ["s", "a", "", 65, 1], ["n", "a", "", 67, 1.5]]},
+    "call_sapi": {"words": [["mu", 1], ["mu", 1], ["mu", 1], ["mu", 1], ["mu", 1], ["mu", 1]], "syllables": [["m", "u", "", 67, 1], ["m", "u", "", 64, 1], ["m", "u", "", 65, 1], ["m", "u", "", 62, 1], ["m", "u", "", 64, 1], ["m", "u", "", 60, 2.5]]},
+    "ada_kambing": {"words": [["Ada", 2], ["kambing", 2], ["di", 1], ["sana", 2]], "syllables": [["", "a", "", 67, 1], ["d", "a", "", 67, 1], ["k", "a", "m", 69, 1], ["b", "i", "ng", 69, 1], ["d", "i", "", 64, 1], ["s", "a", "", 65, 1], ["n", "a", "", 67, 1.5]]},
+    "call_kambing": {"words": [["mbek", 1], ["mbek", 1], ["mbek", 1], ["mbek", 1], ["mbek", 1], ["mbek", 1]], "syllables": [["m b", "e", "k", 67, 1], ["m b", "e", "k", 64, 1], ["m b", "e", "k", 65, 1], ["m b", "e", "k", 62, 1], ["m b", "e", "k", 64, 1], ["m b", "e", "k", 60, 2.5]]},
+    "kebun": {"words": [["di", 1], ["kebun", 2], ["yang", 1], ["hijau", 2]], "syllables": [["d", "i", "", 65, 1], ["k", "ax", "", 64, 0.5], ["b", "u", "n", 65, 1.5], ["j", "a", "ng", 64, 1], ["h", "i", "", 62, 1], ["dj", "a", "u_", 60, 2.5]]}
+  },
+  "verses": [
+    {"id": "kucing", "art": "kucing", "lines": ["ada_kucing", "call_kucing", "ada_kucing", "kebun"], "reply": "Meong, meong, yeay!"},
+    {"id": "anjing", "art": "anjing", "lines": ["ada_anjing", "call_anjing", "ada_anjing", "kebun"], "reply": "Guk, guk, yeay!"},
+    {"id": "sapi", "art": "sapi", "lines": ["ada_sapi", "call_sapi", "ada_sapi", "kebun"], "reply": "Muu, muu, yeay!"},
+    {"id": "kambing", "art": "kambing", "lines": ["ada_kambing", "call_kambing", "ada_kambing", "kebun"], "reply": "Mbek, mbek, yeay!"}
+  ]
+}

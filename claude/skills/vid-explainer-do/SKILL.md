@@ -1,6 +1,6 @@
 ---
 name: vid-explainer-do
-description: Build a complete narrated 2D animated explainer video, with music and sound effects, in Remotion from an explainer folder. Manual only.
+description: Build a complete narrated animated explainer video (2D or blocky 3D), with music and sound effects, in Remotion from an explainer folder. Manual only.
 argument-hint: <explainer-folder, e.g. ./explainer/1> [extra notes]
 disable-model-invocation: true
 ---
@@ -9,15 +9,15 @@ Create the video for the explainer folder in $ARGUMENTS. Its markdown is the spe
 
 **Done means a finished `<folder>/out/final.mp4`:** every chapter, title sting and end card, with narration, music and sound effects, plus `subtitles.srt`. Run straight through: do not stop for approval of the voice, narration, look or a sample. The user reviews the final video. A silent, partial or music-less render is not a result. Stop only for a failure, a missing summary, or a change the markdown does not allow.
 
-**`Format: short` in the summary:** read `references/short-loop.md` with the Read tool; it overrides this file and `references/style.md` (no title sting or end card, portrait, loop, its own mastering and seam check).
+**`Format: short` in the summary:** read `references/short-loop.md` with the Read tool; it overrides this file, `references/scene.md` and the style file (no title sting or end card, portrait, loop, its own mastering and seam check).
 
 No folder given: use the only folder under `explainer/`; if there are several, ask which.
 
 ## 1. Read everything first
 
-Read in full every `*.md` in the folder, `explainer/defaults.md` if it exists, and `references/style.md` from this skill. Precedence: folder, then project defaults, then the style guide. Before any other action, reply with a short checklist: size, fps, length, chapters, characters, visual devices, audio, and forbidden items.
+Read in full every `*.md` in the folder, `explainer/defaults.md` if it exists, and from this skill `references/scene.md` and `references/styles/<style>.md`. `<style>` is the summary's `Style:` line; without one, the style of the folder's existing project, else `2d`. A style with no file there: stop, list the files, and ask. Precedence: folder, then project defaults, then these guides. Before any other action, reply with a short checklist: style, size, fps, length, chapters, sets, characters, visual devices, audio, and forbidden items.
 
-No `summary.md`: stop and point to `vid-explainer-draft`.
+No `summary.md`: stop and point to `vid-explainer-draft`. A `summary.md` that says only `onprogress` is a draft still being written: treat it as missing and stop.
 
 ## 2. Audio and timing before art
 
@@ -34,15 +34,16 @@ A child that reports failure stops the whole task: no build, render or upload.
 Invoke `remotion-create` with `<folder>/remotion` as the location (skip if the project exists), then follow `remotion-markup`. Keep Studio open. Put the narration in `public/audio/`.
 
 Structure:
-- `kit/`: puppet, props, backgrounds, labels, camera and transition components. If an earlier explainer in `explainer/` has a kit, copy and extend it so the videos look like one series.
+- `kit/`: puppet, props, labels, camera and transition components. If an earlier explainer in `explainer/` has a kit **of the same style**, copy and extend it. A kit of another style is not reused.
+- `sets/`: one component per set in `production.md`, as `scene.md` defines it.
 - `scenes/S01.tsx`, one per chapter, placed by the frames in `production.md`.
 - `timing.ts`: cue frames generated from the audio config. Animations key off cue IDs, not hand-typed seconds.
 
-All art is original SVG drawn in code. An image or font from outside needs a licence checked on its source page. No real logos, and no copy of any existing channel's characters or branding.
+All art is original, built in code the way the style file says. An image, model or font from outside needs a licence checked on its source page. No real logos, and no copy of any existing channel's characters or branding.
 
 ## 4. Build every chapter
 
-Build the kit, then the chapters one at a time, then the end card. Check stills of each chapter and fix what is wrong before starting the next. Register one composition, `Video`, covering the whole `durationInFrames` and playing `narration.mp3`, `music.mp3` and `sfx.mp3` from frame 0 with `<Audio>` from `@remotion/media`.
+Build the kit, then every set, then the chapters one at a time, then the end card. Look at a still of each set before animating in it. Check stills of each chapter and fix what is wrong before starting the next. Register one composition, `Video`, covering the whole `durationInFrames` and playing `narration.mp3`, `music.mp3` and `sfx.mp3` from frame 0 with `<Audio>` from `@remotion/media`.
 
 ## 5. Music and effects
 
@@ -65,7 +66,8 @@ ffmpeg -i out/render.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -
 
 ## 7. Verify before reporting
 
-- Stills at every chapter boundary and visual device; no text cut off or overlapping, no empty or half-empty screen.
+- A still of **every shot**, checked against its row in the shot table and the contents table in `scene.md`: count the set objects, characters and layers. A shot that falls short is fixed, not reported as done. A bare wall or floor filling half the frame fails.
+- No text cut off or overlapping.
 - Consecutive frames of walks, arm moves, camera moves and transitions. A good still does not prove good motion.
 - No shot holds completely still for over 2 s.
 - On-screen numbers and names match the claim table.

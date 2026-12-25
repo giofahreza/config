@@ -79,6 +79,8 @@ SFX = {
     "heartbeat": lambda: seq([tone(60, 0.2, 0.004, 18), tone(55, 0.25, 0.004, 16)], 0.22),
     "wind": lambda: swell(noise(2.5, 60), 0.5),
     "crackle": lambda: noise(1.8, 2) * (rng.random(int(1.8 * SR)) > 0.997) * env(int(1.8 * SR), 0.2, 0.4),
+    "splash": lambda: swell(noise(0.7, 6), 0.15) + 0.3 * np.pad(sweep(700, 250, 0.2), (0, int(0.7 * SR) - int(0.2 * SR))),
+    "clap": lambda: seq([noise(0.06, 2) * np.exp(-60 * t(0.06)) for _ in range(3)], 0.11),
     "fan": lambda: noise(1.6, 40) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t(1.6))) * env(int(1.6 * SR), 0.4, 0.4),
 }
 

@@ -10,6 +10,18 @@ Create or revise the story's `summary.md`. It is the story's only source: `vid-s
 
 **Priority.** A first-time viewer follows the story on one hearing and wants to know what happens next. When rules collide: (1) understanding, (2) curiosity, (3) natural speech, (4) speech share and timing. Report the collision; never pad to meet a number.
 
+## Reserve the folder first
+
+When no folder was given, do this from the project root before any question, research or writing, so that drafts running at the same time get different numbers:
+
+```
+mkdir -p story && n=$(ls story | grep -xE '[0-9]+' | sort -n | tail -1); n=$((${n:-0}+1))
+until mkdir story/$n 2>/dev/null; do [ -d story/$n ] || break; n=$((n+1)); done
+echo onprogress > story/$n/summary.md && echo story/$n
+```
+
+That folder is yours: the finished `summary.md` replaces the placeholder. A `summary.md` that says only `onprogress` belongs to another run; write to it only when the user names that folder. If you stop before finishing, tell the user which folder is left.
+
 ## Guided interview
 
 Keep the user's effort low. Never ask them to fill out the template or send a questionnaire.
@@ -46,7 +58,7 @@ Revise until the user says it is clear, then write the summary with exactly thos
 
 1. Resolve the project root from the current workspace and locate its `story/` directory. Read this skill's internal scaffold, `references/summary-template.md`, in full before drafting. The scaffold lives in the Claude skill and is not stored inside the project.
 2. If the user gives a story folder or a `summary.md` path, use that target. Read any existing summary fully before revising it. Preserve its confirmed decisions and only make the changes requested.
-3. If the user gives an idea but no destination, create the next unused numeric folder under `story/` (`story/5` after `story/4`, for example) and write its `summary.md`. Never reuse a numbered folder or overwrite a summary from a different story.
+3. If the user gives an idea but no destination, use the folder reserved above and write its `summary.md`. Never reuse a numbered folder or overwrite a summary from a different story.
 4. Create only the needed folder and summary file. Leave other story folders and generated materials untouched.
 
 ## Drafting process

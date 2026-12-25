@@ -1,6 +1,6 @@
 # Short format: portrait, seamless loop
 
-Applies when `summary.md` says `Format: short`. Every short loops; there is no short without a loop. These rules override the other `vid-explainer-*` files and `style.md` where they differ.
+Applies when `summary.md` says `Format: short`. Every short loops; there is no short without a loop. These rules override the other `vid-explainer-*` files, `scene.md` and the style files where they differ.
 
 A loop is seamless when a viewer cannot tell where the video restarted, in words, voice, picture, music and effects.
 
@@ -10,7 +10,7 @@ A loop is seamless when a viewer cannot tell where the video restarted, in words
 
 ## Script (draft)
 
-- Shape: hook, two to four short beats, answer, bridge. No greeting, chapter callback, open ending, thanks, title sting or end card.
+- Shape: hook, two to four short beats, answer, bridge (the structure and opening still vary, from `variety.py`; ending is `loop-bridge`, sign-off `none`). No greeting, chapter callback, open ending, thanks, title sting or end card.
 - The last line is the **bridge**: an unfinished phrase ending in a comma, whose next words are `n001`. The answer comes just before it.
 - `n001` must work twice: as a cold opening, and as the end of the bridge sentence.
 - Vary the bridge between videos ("Makanya,", "Itu sebabnya,", "Dan semua itu dimulai karena", a question's lead-in). Do not reuse the previous short's.
@@ -39,7 +39,7 @@ Any later `generate` of `n001` or the bridge overwrites the cut: repeat steps 2â
 
 ## Picture (build)
 
-- Lay scenes out for portrait; reuse puppets and props from earlier kits, not their 16:9 layouts.
+- Lay scenes out for portrait; reuse puppets and props from earlier kits of the same style, not their 16:9 layouts.
 - The last frame is the frame just before frame 0: same composition, pose, palette and camera, with idle motion, camera drift and particles continuing without a jump. Drive anything periodic with a whole number of cycles over `durationInFrames`.
 - No fade in or out, no black or white frame at either end.
 - Leave the summary's title sting and end card lines as `none`. Sources and credits go in `<folder>/out/description.txt` for the upload, not on screen.

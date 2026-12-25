@@ -1,0 +1,35 @@
+// Di Kebun Hijau: backing track (original). Paste into strudel.cc to play.
+// 116 BPM, 1 cycle = 1 bar of 4 beats. 2 intro bars, 4 verses of 8 bars + 2 reply bars, 2 outro bars.
+setcpm(116/4)
+
+// bright and bouncy: everything pitched is up a whole step (D major)
+const kick   = note("c2*4").s("sine").penv(20).pdecay(.05).decay(.2).sustain(0).gain(.95)
+const clap   = s("~ white ~ white").decay(.11).sustain(0).hpf(1100).gain(.36)
+const hat    = s("white*16").decay(.02).sustain(0).hpf(8000).gain("[.06 .04 .13 .04]*4")
+const drums  = stack(kick, clap, hat)
+
+const C = note("[~ [c4,e4,g4]]*4"), F = note("[~ [c4,f4,a4]]*4"), G = note("[~ [b3,d4,g4]]*4")
+const skank = x => x.transpose(2).s("square").lpf(2600).decay(.11).sustain(0).gain(.17)
+const bass  = n => note(n).transpose(2).s("sawtooth").lpf(700).decay(.16).sustain(.1).gain(.45)
+const bC = "c2 c3 g2 c3 c2 c3 g2 e2", bF = "f2 f3 c3 f3 f2 f3 c3 a2", bG = "g2 g3 d3 g3 g2 g3 a2 b2"
+const arp = n => note(n).transpose(2).s("triangle").decay(.12).sustain(0).gain(.09)
+const aC = arp("c5 e5 g5 c6 g5 e5 g5 c6"), aF = arp("f5 a5 c6 f6 c6 a5 c6 f6"), aG = arp("g5 b5 d6 g6 d6 b5 d6 g6")
+const bar = (ch, b) => stack(drums, skank(ch), bass(b))
+const fill = s("white*16").decay(.05).sustain(0).hpf(1500).gain(saw.range(.05,.35))
+
+// soft bells doubling the sung tune
+const bell = n => note(n).transpose(2).s("sine").decay(.4).sustain(0).gain(.2)
+const tune = [
+  "g5 g5 a5 a5", "e5 f5 g5@2",
+  "g5 e5 f5 d5", "e5 c5@3",
+  "g5 g5 a5 a5", "e5 f5 g5@2",
+  "f5 [e5 f5@3]@2 e5", "d5 c5@3",
+]
+const chords = [[C,bC],[C,bC],[G,bG],[C,bC],[C,bC],[C,bC],[F,bF],[C,bC]]
+
+const verse = cat(...chords.map(([ch, b], i) => stack(bar(ch, b), bell(tune[i]), i == 7 ? fill : silence)))
+const reply = cat(stack(bar(F, bF), aF), stack(bar(G, bG), aG, fill))
+const intro = cat(stack(bar(C, bC), aC), stack(bar(G, bG), aG, fill))
+const outro = cat(stack(bar(G, bG), aG, fill), stack(note("[c4,e4,g4,c5]").transpose(2).s("triangle").decay(1.5).sustain(0).gain(.4), note("c2").transpose(2).s("sine").decay(1.2).sustain(0), s("white").decay(.8).sustain(0).hpf(5000).gain(.2), aC))
+
+arrange([2, intro], [8, verse], [2, reply], [8, verse], [2, reply], [8, verse], [2, reply], [8, verse], [2, reply], [2, outro])

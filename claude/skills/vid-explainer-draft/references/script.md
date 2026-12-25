@@ -4,17 +4,19 @@ The viewer should feel a curious friend is taking them on a trip, not reading th
 
 ## Shape
 
+The shape is chosen for this video from what `variety.py` leaves open (`SKILL.md`, Choose the shape). Every video has these; their order and form follow the structure:
+
 | Part | Share | What it does |
 |---|---|---|
-| Hook | 5–8% | Starts from something the viewer can see or do right now ("look out your window"), then shows it is stranger than it looks. No greeting, no channel name, no "in this video". |
-| Big question | 2–3% | One plain question the whole video answers, and a promise of the journey. |
-| Title sting | 3–5 s | No narration. |
-| Ruler | 8–12% | Before the journey, make the scale felt with a comparison built from the viewer's own life (you, your parents, your grandparents, then keep multiplying), or the whole timeline squeezed into one day on a clock. |
-| Journey | 60–70% | Chapters in one clear order: time, size, or cause to effect. |
-| Callback | 8–10% | Return to the opening place and character, now seen differently. |
-| Open ending | 2–3% | A question or consequence that belongs to the viewer, then a short thanks. |
+| Opening | 5–8% | The chosen opening. It shows something puzzling before anything is explained. No greeting, no channel name, no "in this video". |
+| Question | 2–3% | The viewer knows within the first 30 seconds what the video will answer. It may be implied by a mystery or a claim instead of asked. |
+| Title sting | 3–5 s | No narration. Put it where it lands best: after the first line, after the opening, or after the first chapter. |
+| Body | 75–85% | The chosen structure. |
+| Ending | 5–10% | The chosen ending. It delivers or restates the answer. |
 
-For videos under 2 minutes, merge the big question into the hook and the callback into the ending, make chapters 10–20 s, and skip the ruler if the topic has no scale to feel.
+The chosen sign-off closes it: thanks, a send-off, or nothing. Returning to the opening place or character is an option, used when the ending needs it. A scale comparison is used only when the topic has a scale to feel.
+
+For videos under 2 minutes, merge the question into the opening and make chapters 10–20 s.
 
 ## Chapters
 
@@ -24,7 +26,7 @@ Each chapter is 20–60 seconds and makes one point:
 2. The fact, attached to one person, object or place the viewer can picture.
 3. Why it mattered, which leads to the next chapter.
 
-Chapters are linked by "but" and "so", not "and then". Something surprising or funny happens at least every 30 seconds.
+Chapters are linked by "but" and "so", not "and then" (a countdown or day-in-the-life may move by its numbers or hours). Something surprising or funny happens at least every 30 seconds.
 
 ## Sentences
 
@@ -36,7 +38,7 @@ Chapters are linked by "but" and "so", not "and then". Something surprising or f
 
 ## Visual notes
 
-Under each sentence or pair, write what is on screen. Show the idea rather than decorating the words: a crowd grid for quantity, a clock for deep time, a map for movement, a cutaway for how something works, name tags for people and species, one large year for a date. Keep one guide character (the viewer's stand-in) who appears in the hook, the chapter bridges and the callback.
+Under each sentence or pair, write what is on screen: the place, who is there and what happens. Show the idea rather than decorating the words: a crowd grid for quantity, a clock for deep time, a map for movement, a cutaway for how something works, name tags for people and species, one large year for a date. Keep one recurring character the viewer can follow (their stand-in, an investigator, or the person in the story), made new for this topic.
 
 ## Speech versus screen
 
