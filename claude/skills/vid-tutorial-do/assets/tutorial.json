@@ -1,0 +1,15 @@
+{
+ "language": "id",
+ "voice": "longanlufeng",
+ "voice_note": "Bicaralah dalam bahasa Indonesia sehari-hari dengan logat penutur asli. Teman yang kepo dan hangat, sedang mengajari temannya; santai, jelas, tidak menggurui.",
+ "lines": [
+  {"id": "n001", "shot": "hook", "gap": 0.3, "say": "Ini masalahnya. Ke mana sisanya?", "note": "Heran."},
+  {"id": "n002", "shot": "step", "gap": 0.5, "say": "Klik selnya, lalu ketik sama dengan B dua dikurangi C dua.", "caption": "Klik selnya, lalu ketik =B2-C2.", "note": "Menuntun, jelas."},
+  {"id": "n003", "shot": "step", "gap": 0.9, "say": "Muncul lima puluh.", "caption": "Muncul 50.", "note": "Puas."},
+  {"id": "n004", "shot": "ask", "gap": 0.6, "say": "Coba sendiri. Apa hasilmu?", "note": "Hangat, mengajak."}
+ ],
+ "tail": 1.6,
+ "edit": [[0, 0.5], ["n002:0", 1.0], ["n002:1", "cell"], ["n002:5", "formula"], ["n002:9", "formula."], ["n003-10", "enter"], ["shot:ask", "enter+1.2"], ["end", "enter+1.4"]],
+ "music": [{"at": 0, "bpm": 92, "root": "A", "minor": true, "pulse": false}, {"at": "shot:step", "bpm": 100, "root": "C", "minor": false, "pulse": false}],
+ "sfx": [["n003", "ding", -4], ["shot:ask", "whoosh", -5]]
+}
