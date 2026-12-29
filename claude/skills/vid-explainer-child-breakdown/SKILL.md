@@ -10,7 +10,7 @@ Write `<folder>/production.md`, add cue times to the audio config, and build the
 
 ## Inputs
 
-Read `summary.md`, `explainer/defaults.md` if present, `~/.claude/skills/vid-explainer-do/references/scene.md`, `tts/qwen-tts.config.json` and `tts/work/durations.json`. If durations are missing, or the line IDs or each line's `caption` (else `text`) do not match the summary, stop and ask for `vid-explainer-child-audio`. Never estimate clip lengths.
+Read `summary.md`, `explainer/defaults.md` if present, `~/.claude/skills/vid-explainer-do/references/scene.md` and `identity.md` beside it, `tts/qwen-tts.config.json` and `tts/work/durations.json`. If durations are missing, or the line IDs or each line's `caption` (else `text`) do not match the summary, stop and ask for `vid-explainer-child-audio`. Never estimate clip lengths.
 
 ## Timing
 
@@ -31,8 +31,8 @@ Refer to lines by ID; do not repeat their text.
 1. **Header:** `duration_s`, frame count, spoken share, chapter start times.
 2. **Cues:** `id | start | window_end | shot`.
 3. **Sets:** `set | place | foreground | middle | background and view | objects (8 or more, named) | light | shots`.
-4. **Shots:** `shot | start frame | end frame (exclusive) | type | set | characters and what each does | camera | visual device and on-screen text | transition out | sfx`. `type` is Place, Crowd place, Close-up or Insert from `scene.md`, and the row meets that type's contents. Contiguous from 0. Most shots last 3–6 s; a longer one needs a named reframing or change inside it every 2–4 s.
-5. **Kit:** every puppet variant, prop and effect, with the shots that use it. Reuse across chapters.
+4. **Shots:** `shot | start frame | end frame (exclusive) | type | set | characters and what each does | camera | visual device and on-screen text | transition out | sfx`. `type` is Place, Crowd place, Close-up or Insert from `scene.md`, and the row meets that type's contents. Name Professor IO in every shot he is in, with his action; he is in a quarter to a third of them. Contiguous from 0. Most shots last 3–6 s; a longer one needs a named reframing or change inside it every 2–4 s.
+5. **Kit:** every character (with outfit or clothes), prop and effect, with the shots that use it. Reuse across chapters. In style `2d`, characters and their actions come from `templates/README.md`; an action it does not list is marked as new work.
 6. **Music:** mood and tempo per chapter.
 
 Also write `<folder>/tts/work/timing.json`: `{"fps": 30, "durationInFrames": n, "chapters": {"S01": startFrame}, "shots": {id: [start, end]}, "cues": {"n001": frame}}`. The scenes and the sound script read it.

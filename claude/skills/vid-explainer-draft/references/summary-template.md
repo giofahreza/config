@@ -14,11 +14,12 @@
 - **Narrator tone (TTS instruction, in the narration language):**
 
 ## 2. Guide and recurring characters
-| ID | Name | Look (hair, clothes, colours) | Role |
+| ID | Name | Look (build, hair, clothes, one accent) | Role |
 |---|---|---|---|
+| C01 | Professor IO | as in `identity.md`; extra prop: [none / one] | Narrator; [what he is after in this story] |
 
 ## 3. Chapters and narration
-### S01 — [Title] · [setting] · palette: [main colours]
+### S01 — [Title] · [setting] · light: [day / evening / night / tension]
 - `n001` “[Exact sentence]” — caption: [only if different] — claims: F01
   - Screen: **Place:** [where, time of day] · **Who:** [characters and extras] · **Happens:** [the action] · **Objects:** [what belongs there] · **Text:** [exact on-screen text]
 

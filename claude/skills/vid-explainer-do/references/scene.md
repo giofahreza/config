@@ -1,10 +1,10 @@
 # Scenes (every style)
 
-A factual journey told by a narrator, where every moment happens **somewhere, to someone**. The style file (`styles/<style>.md`) says how things are drawn; this file says what must be in the picture.
+A factual journey told by a narrator, where every moment happens **somewhere, to someone**. The style file (`styles/<style>.md`) says how things are drawn; this file says what must be in the picture; `identity.md` fixes the narrator, colours and lettering.
 
 ## Format
 - 16:9, 1920 × 1080, 30 fps. Keep text and faces 96 px from the edges.
-- One narrator, no character dialogue, no lip sync.
+- One narrator, Professor IO. No character dialogue; only his beak moves with the voice (`identity.md`).
 - No burned-in captions; ship `subtitles.srt`. On-screen text is reserved for labels, numbers and key words. (For a 9:16 short, burn captions and keep the lower 20% clear.)
 
 ## A shot is a situation
@@ -20,7 +20,7 @@ Turn each idea into an event in a real place: "shoppers are misled" is a shop wi
 | **Insert** (chart, calendar, paper, screen) | The item on its surface or device, with 2 or more nearby objects |
 
 ## Characters
-- One recurring character carries the viewer through the video; the summary says who and where they appear.
+- Professor IO carries the viewer through the video, as `identity.md` says; the summary says where he appears. The people in the story come from the supporting cast in `identity.md`.
 - Everyone on screen is doing something (typing, turning, pointing, reacting), with a face that fits the line.
 
 ## Sets
@@ -53,7 +53,7 @@ A set is a reusable component (office, bedroom, street, lab…) with wide and cl
 Above 500 repeated figures, draw them on a canvas.
 
 ## Colour and text
-A palette and light per chapter so place, time and mood read instantly. One saturated accent for labels. One rounded or clean bold sans from `@remotion/google-fonts`, white with a soft shadow or on a flat accent tag, at most about six words at once.
+Palette, light and lettering come from `identity.md`: chapters change the light, not the palette. At most about six words on screen at once.
 
 ## Transitions
 Prefer a camera move that carries into the next shot, then a match on shape. Fade through black marks a chapter or a serious turn. A plain cut is fine inside a scene.

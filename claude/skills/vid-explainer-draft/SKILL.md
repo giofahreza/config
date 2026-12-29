@@ -30,11 +30,11 @@ Use the request and supplied sources first. Ask only what is missing, one `AskUs
 - **Format:** `short` (portrait, always a seamless loop) or `landscape`. Short, portrait, vertical, Shorts, Reels or TikTok mean `short`. For `short`, read `~/.claude/skills/vid-explainer-do/references/short-loop.md` first; it overrides this file and `references/script.md`.
 - **Length:** landscape 3, 6 or 12 minutes, or custom; propose 3 minutes. Short lengths are in `short-loop.md`.
 
-- **Style:** the animation look. The choices are the files in `~/.claude/skills/vid-explainer-do/references/styles/` (now `2d` and `3d-roblox`); "roblox" means `3d-roblox`. A requested style with no file there: say it is not available yet and offer these.
+- **Style:** the animation look. The choices are the files in `~/.claude/skills/vid-explainer-do/references/styles/` (now `2d` and `3d-roblox`); recommend `2d`, the channel's look. "roblox" means `3d-roblox`. A requested style with no file there: say it is not available yet and offer these.
 
 - **Your take (optional):** one question, "Punya pendapat atau contoh sendiri soal ini?" (in the user's language), with a skip option. Use what the user gives, marked as their view or experience, not as fact. Skipped or empty: continue without one; never invent an opinion or anecdote for them.
 
-Choose the angle and narrator tone yourself. The narration defaults to everyday Indonesian; format and scene rules are in `~/.claude/skills/vid-explainer-do/references/scene.md`. Write scene notes that fit any style: what is there and what happens, not how it is drawn.
+Choose the angle yourself. The narrator is always Professor IO: read `~/.claude/skills/vid-explainer-do/references/identity.md` before writing, and write in his voice. The narration defaults to everyday Indonesian; format and scene rules are in `~/.claude/skills/vid-explainer-do/references/scene.md`. Write scene notes that fit any style: what is there and what happens, not how it is drawn.
 
 ## Choose the shape
 

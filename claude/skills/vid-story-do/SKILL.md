@@ -46,6 +46,7 @@ Invoke the child skills with the Skill tool, passing the story folder. Do this b
 
 - Render stills at every scene boundary and at each key beat.
 - For character animation, render consecutive frames and judge the motion itself (walks, turns, gestures). A good still does not prove good animation.
+- **Anatomy and contact.** Render close-ups of every figure (at least 500 px high) and give them to a new subagent without history; ask for every part that is misplaced, detached, doubled or in the wrong order, joints bending the wrong way, things not really held, feet that slide, float or sink. Fix and look again. The rules are in `~/.claude/skills/vid-explainer-do/references/living-things.md`; read it before making a body, animal or held prop.
 - Run the project's lint and typecheck.
 - Check the final MP4 has an audio stream with real sound: `ffprobe` shows it, and `ffmpeg -i <mp4> -af volumedetect -f null -` reports a max volume above -40 dB (a silent file reads about -91 dB). A missing or silent audio track is an audio failure: stop and report, as in step 2.
 - Report each checklist item as done or not done, name every deviation from the md, and say what you could not verify.

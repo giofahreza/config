@@ -3,7 +3,7 @@ import React from "react";
 
 const rot = (a: number, x: number, y: number) => `rotate(${a} ${x} ${y})`;
 const INK = "#5a3430";
-const line = (w = 7) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
+export const line = (w = 7) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
 export type Face = { mouth: number; blink: boolean; happy?: boolean };
 
 // soft top light used on every head and body
@@ -17,7 +17,7 @@ export const Defs = () => (
   </defs>
 );
 
-const Ball = ({ cx = 0, cy, rx, ry, fill }: { cx?: number; cy: number; rx: number; ry: number; fill: string }) => (
+export const Ball = ({ cx = 0, cy, rx, ry, fill }: { cx?: number; cy: number; rx: number; ry: number; fill: string }) => (
   <g>
     <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={fill} {...line()} />
     <ellipse cx={cx} cy={cy} rx={rx - 4} ry={ry - 4} fill="url(#shine)" />
@@ -32,7 +32,7 @@ export const Sparkle = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) =
   <path transform={`translate(${x} ${y}) scale(${s})`} d="M0 -30 Q5 -5 30 0 Q5 5 0 30 Q-5 5 -30 0 Q-5 -5 0 -30Z" fill="#fff8b0" stroke="#ffc933" strokeWidth={3} />
 );
 
-const Eye = ({ x, y, r, blink, happy }: { x: number; y: number; r: number; blink: boolean; happy?: boolean }) => {
+export const Eye = ({ x, y, r, blink, happy }: { x: number; y: number; r: number; blink: boolean; happy?: boolean }) => {
   if (happy) return <path d={`M${x - r} ${y + 6} q${r} ${-r * 1.3} ${2 * r} 0`} fill="none" {...line(10)} />;
   if (blink) return <path d={`M${x - r} ${y} q${r} ${r * 0.8} ${2 * r} 0`} fill="none" {...line(8)} />;
   return (
@@ -45,7 +45,7 @@ const Eye = ({ x, y, r, blink, happy }: { x: number; y: number; r: number; blink
   );
 };
 
-const Cheeks = ({ x, y }: { x: number; y: number }) => (
+export const Cheeks = ({ x, y }: { x: number; y: number }) => (
   <g>
     {[-1, 1].map((s) => (
       <g key={s}>
@@ -56,7 +56,7 @@ const Cheeks = ({ x, y }: { x: number; y: number }) => (
   </g>
 );
 
-const Mouth = ({ x, y, open, w = 26 }: { x: number; y: number; open: number; w?: number }) =>
+export const Mouth = ({ x, y, open, w = 26 }: { x: number; y: number; open: number; w?: number }) =>
   open < 0.08 ? (
     <path d={`M${x - w} ${y} q${w * 0.5} ${w * 0.7} ${w} 0 q${w * 0.5} ${w * 0.7} ${w} 0`} fill="none" {...line(6)} />
   ) : (
@@ -76,6 +76,7 @@ export const Toddler = ({ girl, mouth, blink, happy, armL = 0, armR = 0, step = 
   const Arm = ({ side, a }: { side: 1 | -1; a: number }) => (
     <g transform={rot(-side * a, side * 55, -170)}>
       <path d={`M${side * 55} -170 q${side * 36} 22 ${side * 44} 70`} fill="none" stroke={INK} strokeWidth={44} strokeLinecap="round" />
+      <path d={`M${side * 55} -170 q${side * 16} 9 ${side * 24} 27`} fill="none" stroke={INK} strokeWidth={58} strokeLinecap="round" />
       <path d={`M${side * 55} -170 q${side * 36} 22 ${side * 44} 70`} fill="none" stroke={skin} strokeWidth={31} strokeLinecap="round" />
       <path d={`M${side * 55} -170 q${side * 16} 9 ${side * 24} 27`} fill="none" stroke={top} strokeWidth={46} strokeLinecap="round" />
     </g>
@@ -91,7 +92,7 @@ export const Toddler = ({ girl, mouth, blink, happy, armL = 0, armR = 0, step = 
       ))}
       {armL <= 60 && <Arm side={-1} a={armL} />}
       {armR <= 60 && <Arm side={1} a={armR} />}
-      <path d="M-62 -172 Q0 -214 62 -172 L78 -72 Q0 -52 -78 -72Z" fill={top} {...line()} />
+      <path d={girl ? "M-62 -172 Q0 -214 62 -172 L78 -72 Q0 -52 -78 -72Z" : "M-62 -172 Q0 -214 62 -172 L68 -84 Q0 -70 -68 -84Z"} fill={top} {...line()} />
       <path d={girl ? "M-70 -105 Q0 -88 70 -105 L94 -58 Q0 -34 -94 -58Z" : "M-72 -104 H72 L68 -52 H12 L0 -74 L-12 -52 H-68Z"} fill={bottom} {...line()} />
       <Heart x={0} y={-128} s={0.55} fill={girl ? "#ffd23f" : "#ff6b9a"} />
       <g transform={rot(tilt, 0, -185)}>
@@ -173,7 +174,7 @@ export const Animal = ({ kind, mouth, blink, happy, tail = 0, tilt = 0 }: Face &
   );
 };
 
-const Cloud = ({ x, y, s }: { x: number; y: number; s: number }) => (
+export const Cloud = ({ x, y, s }: { x: number; y: number; s: number }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M0 55 C-70 55 -70 -45 5 -45 C10 -120 130 -125 145 -50 C225 -60 230 55 150 55Z" fill="#fff" />
     <circle cx={42} cy={2} r={8} fill={INK} /><circle cx={108} cy={2} r={8} fill={INK} />
@@ -182,7 +183,7 @@ const Cloud = ({ x, y, s }: { x: number; y: number; s: number }) => (
   </g>
 );
 
-const Sun = ({ t }: { t: number }) => (
+export const Sun = ({ t }: { t: number }) => (
   <g transform="translate(1650 180)">
     <g transform={`rotate(${t * 14})`}>
       {Array.from({ length: 10 }, (_, i) => <rect key={i} x={-13} y={-165} width={26} height={52} rx={13} fill="#ffcf3f" transform={`rotate(${i * 36})`} />)}
@@ -207,7 +208,7 @@ export const Garden = ({ t }: { t: number }) => (
     {["#ff9db5", "#ffd27a", "#fff2a0", "#b9efb0", "#bcd9ff"].map((c, i) => <circle key={c} cx={960} cy={900} r={760 - i * 34} fill="none" stroke={c} strokeWidth={34} opacity={0.55} />)}
     <Sun t={t} />
     <Cloud x={120 + t * 7} y={190} s={1.05} />
-    <Cloud x={820 + t * 5} y={120} s={0.75} />
+    <Cloud x={430 + t * 5} y={120} s={0.75} />
     <path d="M-400 720 Q200 470 800 690 T2320 640 V1200 H-400Z" fill="#c2ee8e" />
     {[140, 520, 1500, 1820].map((x, i) => (
       <g key={x} transform={`translate(${x} ${700 + (i % 2) * 20})`}>

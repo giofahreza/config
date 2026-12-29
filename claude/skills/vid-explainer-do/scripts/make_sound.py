@@ -80,6 +80,9 @@ SFX = {
     "wind": lambda: swell(noise(2.5, 60), 0.5),
     "crackle": lambda: noise(1.8, 2) * (rng.random(int(1.8 * SR)) > 0.997) * env(int(1.8 * SR), 0.2, 0.4),
     "splash": lambda: swell(noise(0.7, 6), 0.15) + 0.3 * np.pad(sweep(700, 250, 0.2), (0, int(0.7 * SR) - int(0.2 * SR))),
+    "printer": lambda: noise(0.6, 4) * (0.35 + 0.65 * (np.sin(2 * np.pi * 26 * t(0.6)) > 0)) * env(int(0.6 * SR), 0.02, 0.08),
+    "horn": lambda: (tone(392, 0.45, 0.03, 1.5) + 0.8 * tone(494, 0.45, 0.03, 1.5)) * env(int(0.45 * SR), 0.03, 0.12),
+    "cluck": lambda: seq([sweep(520, 760, 0.07) * env(int(0.07 * SR), 0.005, 0.03), sweep(560, 800, 0.07) * env(int(0.07 * SR), 0.005, 0.03), sweep(620, 1150, 0.2) * env(int(0.2 * SR), 0.01, 0.1)], 0.13),
     "clap": lambda: seq([noise(0.06, 2) * np.exp(-60 * t(0.06)) for _ in range(3)], 0.11),
     "fan": lambda: noise(1.6, 40) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t(1.6))) * env(int(1.6 * SR), 0.4, 0.4),
 }

@@ -38,7 +38,7 @@ Chapters are linked by "but" and "so", not "and then" (a countdown or day-in-the
 
 ## Visual notes
 
-Under each sentence or pair, write what is on screen: the place, who is there and what happens. Show the idea rather than decorating the words: a crowd grid for quantity, a clock for deep time, a map for movement, a cutaway for how something works, name tags for people and species, one large year for a date. Keep one recurring character the viewer can follow (their stand-in, an investigator, or the person in the story), made new for this topic.
+Under each sentence or pair, write what is on screen: the place, who is there and what happens. Show the idea rather than decorating the words: a crowd grid for quantity, a clock for deep time, a map for movement, a cutaway for how something works, name tags for people and species, one large year for a date. Say where Professor IO is and what he does in the shots that have him (`identity.md`); the other shots follow people made new for this topic.
 
 ## Speech versus screen
 
