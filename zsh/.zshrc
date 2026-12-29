@@ -428,6 +428,6 @@ asd(){
     ANTHROPIC_AUTH_TOKEN="${IOGW_GATEWAY_KEY}" \
     command claude \
       --dangerously-skip-permissions \
-      --model "cod:gpt-6-luna" \
+      --model "min:MiniMax-M3.1-Flash" \
   )
 }

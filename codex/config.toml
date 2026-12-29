@@ -266,6 +266,9 @@ trust_level = "trusted"
 [projects."/home/giofahreza/dev/yow/discussions"]
 trust_level = "trusted"
 
+[projects."/home/giofahreza/dev/yow/paperclipai-mobile"]
+trust_level = "trusted"
+
 [notice.model_migrations]
 "gpt-5.3-codex" = "gpt-5.4"
 "gpt-5.2-codex" = "gpt-5.4"
@@ -314,6 +317,8 @@ gpt-6-astra = 2
 "gpt-6.1-sol" = 1
 
 [marketplaces.axiomcode]
+last_updated = "2026-12-26T02:24:33Z"
+last_revision = "24df81cff7f09d8540af8366b9bef82177d7377a"
 source_type = "git"
 source = "https://github.com/AxiomCodeAI/axiomcodegraph.git"
 

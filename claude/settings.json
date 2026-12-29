@@ -12,7 +12,7 @@
       "Artifact(action:delete)"
     ]
   },
-  "model": "cod:gpt-6-luna",
+  "model": "sonnet",
   "hooks": {
     "PreToolUse": [
       {

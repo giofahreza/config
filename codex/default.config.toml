@@ -1,6 +1,6 @@
-model = "cod:gpt-6-luna"
+model = "gpt-5.6-luna"
 model_provider = "aiproxy"
-model_reasoning_effort = "max"
+model_reasoning_effort = "high"
 service_tier = "default"
 model_catalog_json = "~/.codex/model-catalogs/aiproxy.json"
 
@@ -98,6 +98,15 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/giofahreza/dev/klik"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev/klik/transaction"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/.ssh"]
+trust_level = "trusted"
+
+[projects."/home/giofahreza/dev"]
 trust_level = "trusted"
 
 [notice.model_migrations]
