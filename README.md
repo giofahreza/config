@@ -13,23 +13,42 @@ cd ~/config
 ### Link the configurations
 
 ```bash
+set -e
+
+link_config() {
+  target="$1"
+  link_path="$2"
+  if [ -L "$link_path" ]; then
+    if [ "$(readlink "$link_path")" = "$target" ]; then
+      return 0
+    fi
+    rm "$link_path"
+  elif [ -e "$link_path" ]; then
+    printf 'Refusing to replace existing non-symlink: %s\n' "$link_path" >&2
+    return 1
+  fi
+  ln -s "$target" "$link_path"
+}
+
 # Zsh startup
-ln -sfnT "$HOME/config/zsh/.zshrc" "$HOME/.zshrc"
+link_config "$HOME/config/zsh/.zshrc" "$HOME/.zshrc"
 
 # Application configs use the standard XDG paths, backed by ~/config.
 mkdir -p "$HOME/.config"
 for app in foot fuzzel hypr mako nvim tmux waybar wezterm; do
-  ln -sfnT "$HOME/config/$app" "$HOME/.config/$app"
+  link_config "$HOME/config/$app" "$HOME/.config/$app"
 done
 
 # Claude Code and Codex homes (whole folders)
-ln -sfnT "$HOME/config/claude" "$HOME/.claude"
-ln -sfnT "$HOME/config/codex" "$HOME/.codex"
+link_config "$HOME/config/claude" "$HOME/.claude"
+link_config "$HOME/config/codex" "$HOME/.codex"
 
 # tmux browser-terminal helper (uses tmux/browser-bindings.conf; builds tmux/xterm-nomouse.terminfo on first run)
 mkdir -p "$HOME/.local/bin"
-ln -sfn "$HOME/config/scripts/tmux-web" "$HOME/.local/bin/tmux-web"
+link_config "$HOME/config/scripts/tmux-web" "$HOME/.local/bin/tmux-web"
 ```
+
+`link_config` replaces an existing symlink but refuses to replace a real file or directory. Back up or migrate local data before linking existing Claude Code or Codex homes.
 
 Git tracks only the hand-written files in `claude/` and `codex/` (settings, CLAUDE.md, hooks, custom skills, Codex `*.config.toml` and model catalogs). Credentials, history, sessions, databases, logs and caches stay local; see `.gitignore`.
 
