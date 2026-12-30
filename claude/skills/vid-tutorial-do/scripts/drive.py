@@ -1,7 +1,10 @@
 """Drives the real app and records it. Import it in <folder>/record/take.py:
 
-    import os, sys; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.expanduser("~/.claude/skills/vid-tutorial-do/scripts"))
+    import sys; sys.dont_write_bytecode = True
     from drive import Phone, Desk
+
+Run the take with the bundled scripts directory on PYTHONPATH, for example:
+    PYTHONPATH="<installed vid-tutorial-do>/scripts" python3 <folder>/record/take.py
     with Phone("<state dir>", "<folder>/record") as d:          # Desk(...) for a desktop app
         d.tap("name", "Server name")        # phone: visible text or description; both: x, y
         d.type("url", "http://192.168.1.10:8787")

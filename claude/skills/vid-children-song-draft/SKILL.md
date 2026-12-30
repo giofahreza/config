@@ -1,6 +1,6 @@
 ---
 name: vid-children-song-draft
-description: Use when turning an idea into a new children's sing-along song for this project (song/<id>/), when the user wants a Google Flow Music or Suno prompt for a children's song, or when revising such lyrics or prompts. Not for stories or narrated explainers.
+description: Use when turning an idea into a new children's sing-along song for this project (song/[id]/), when the user wants a Google Flow Music or Suno prompt for a children's song, or when revising such lyrics or prompts. Not for stories or narrated explainers.
 argument-hint: <song idea, or song folder to revise> [notes]
 ---
 

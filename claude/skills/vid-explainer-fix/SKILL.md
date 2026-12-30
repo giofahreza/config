@@ -1,6 +1,6 @@
 ---
 name: vid-explainer-fix
-description: Use when the user points out problems in a finished explainer video (explainer/<id>/out/final.mp4), such as wrong drawing, unnatural movement, misplaced parts, timing or sound, often with screenshots. Manual only.
+description: Use when the user points out problems in a finished explainer video (explainer/[id]/out/final.mp4), such as wrong drawing, unnatural movement, misplaced parts, timing or sound, often with screenshots. Manual only.
 argument-hint: "[video number] <one problem per line, with screenshots or times>"
 disable-model-invocation: true
 ---
@@ -51,7 +51,7 @@ Read the code until the line that makes the wrong picture is known, and prove it
 
 This table wins over "never patch" in `vid-explainer-do`. Something drawn for one video moves to `templates/` only when that is what prevents the fault.
 
-A complaint about a character's body, age or clothes is a design choice. Settle the age first, from `summary.md`, `templates/README.md` and "Extras" in `~/.claude/skills/vid-explainer-do/references/living-things.md`, not from how the picture came out. A child or teen keeps a child's or teen's body. An adult role played by a young character gets a grown face, build and clothes of its own; the young character is not reshaped, because a change in `templates/` shows in every role it plays. Propose one design.
+A complaint about a character's body, age or clothes is a design choice. Settle the age first, from `summary.md`, `templates/README.md` and "Extras" in `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/living-things.md`, not from how the picture came out. A child or teen keeps a child's or teen's body. An adult role played by a young character gets a grown face, build and clothes of its own; the young character is not reshaped, because a change in `templates/` shows in every role it plays. Propose one design.
 
 ## 4. One stop
 
@@ -88,7 +88,7 @@ Never promise that something cannot happen again; say what is now impossible and
 
 ## 7. Render and report
 
-Render and master as in `~/.claude/skills/vid-explainer-do/SKILL.md` section 6, to `out/render-v<n>.mp4` and `out/final-v<n>.mp4`, starting at 2; earlier versions stay. If the timing changed, export `subtitles.srt` again. Then run section 7 of that skill, and look at the crops and strips of every complaint again, taken from the new file. Changed templates also need their own lint, check and render.
+Render and master as in `${CLAUDE_SKILL_DIR}/../vid-explainer-do/SKILL.md` section 6, to `out/render-v<n>.mp4` and `out/final-v<n>.mp4`, starting at 2; earlier versions stay. If the timing changed, export `subtitles.srt` again. Then run section 7 of that skill, and look at the crops and strips of every complaint again, taken from the new file. Changed templates also need their own lint, check and render.
 
 Report, in the user's language:
 

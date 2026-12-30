@@ -1,6 +1,6 @@
 # Recording an Android app
 
-`T` is `~/.claude/skills/vid-tutorial-do/scripts`.
+`T` is `${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts`.
 
 ```
 bash $T/phone.sh start <state>                          # own emulator, 1080x2280, clean status bar; about 30 s, 2 GB of memory

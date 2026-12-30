@@ -15,7 +15,7 @@ The music is final: never change it here. Result: `<song>/<name>.mp4`, 1920x1080
 
 The song folder needs `music.json` and an MP3 from `vid-instrumental-music`. No folder given: use the newest one that has both and no MP4, and say which. `instrumental/1` to `4` have no `music.json`: **stop** and say that it has to be composed anew with `/vid-instrumental-music`.
 
-`V=~/.claude/skills/vid-instrumental-video/scripts/video.py`, run from the project root with `uv run -q $V ...`.
+`V="${CLAUDE_SKILL_DIR}/scripts/video.py"`, run from the project root with `uv run -q $V ...`.
 
 ## 1. Start
 
@@ -37,7 +37,7 @@ Edit only `<song>/video/src/`. `camera.tsx` has the camera and its layers, `Vide
 - At least five depths per scene (`Layer`): sky, far, middle, main, close to the lens. The camera moves slowly all the time.
 - The main thing is drawn with care: its real parts and proportions, light side and dark side, a shadow or reflection where it stands. Large plain shapes get texture, light or detail.
 - What stands on a hill gets its height from `hillY`. What stands or hangs is in the same `<g>` as what carries it.
-- People and animals: read `~/.claude/skills/vid-explainer-do/references/living-things.md` first; small, from behind or resting is easiest to do well. Its `kit/gait.ts` (walking) is in `templates/kit/`; copy it into `src/`. The cast of `templates/` only when the user asks for it.
+- People and animals: read `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/living-things.md` first; small, from behind or resting is easiest to do well. Its `kit/gait.ts` (walking) is in `templates/kit/`; copy it into `src/`. The cast of `templates/` only when the user asks for it.
 - Every movement comes from `t`; chance only from `rnd`. No `Math.random`, no CSS animation, no blur over the whole page.
 - No words besides the title. It stands around y 250 for the first 6-9 seconds: keep clouds and peaks of the first scene away from there.
 - The watermark (the artist's logo, top right, about x 1670-1865, y 45-105) is put on every video by `Root.tsx`; do not edit or cover it, and keep faces, lamps and other main things away from there.

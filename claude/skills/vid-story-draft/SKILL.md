@@ -1,6 +1,6 @@
 ---
 name: vid-story-draft
-description: Turn a story idea, brief, or source into a complete story summary for this project's story workflow. Use when drafting or revising story/<id>/summary.md before creating production breakdown documents.
+description: Turn a story idea, brief, or source into a complete story summary for this project's story workflow. Use when drafting or revising story/[id]/summary.md before creating production breakdown documents.
 argument-hint: <story idea, source, or story folder> [output folder]
 ---
 

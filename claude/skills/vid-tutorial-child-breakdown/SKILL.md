@@ -8,11 +8,11 @@ argument-hint: <tutorial-folder, e.g. ./tutorial/1>
 
 Fits the recording to the voice and plans what is drawn over it. No drawing and no render.
 
-Inputs: `summary.md`, `tutorial.json`, `tts/work/durations.json` and `words.json`, `record/events.json`. Clips missing: `vid-tutorial-child-audio`. Take missing: `vid-tutorial-child-record`. Never estimate either. `T` is `~/.claude/skills/vid-tutorial-do/scripts`; the header of `$T/tut.py` says how frames and moments are written.
+Inputs: `summary.md`, `tutorial.json`, `tts/work/durations.json` and `words.json`, `record/events.json`. Clips missing: `vid-tutorial-child-audio`. Take missing: `vid-tutorial-child-record`. Never estimate either. The header of `${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts/tut.py` says how frames and moments are written.
 
 ## 1. Timing
 
-`$T/tut.py timing <folder>` prints the frame of every spoken word, numbered as in `n003:2`, builds the narration and writes the subtitles. More than 15% from the target length: report it and continue. Never cut words or speed clips. A `sped up` warning means a clip and its config disagree: run the audio child again.
+`"${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts/tut.py" timing <folder>` prints the frame of every spoken word, numbered as in `n003:2`, builds the narration and writes the subtitles. More than 15% from the target length: report it and continue. Never cut words or speed clips. A `sped up` warning means a clip and its config disagree: run the audio child again.
 
 ## 2. The cut
 
@@ -28,11 +28,11 @@ Fill `edit` in `tutorial.json` with pairs of [frame, moment]. Between pairs time
 - Every cut needs its first and last frame; the last pair is `end`.
 - Use words and shots, not bare numbers, so that a new voice line moves the cut along.
 
-`$T/tut.py edit <folder>` makes `public/record.mp4` and says where time runs faster than 3x: fine for waiting and typing, wrong for a movement the viewer must follow.
+`"${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts/tut.py" edit <folder>` makes `public/record.mp4` and says where time runs faster than 3x: fine for waiting and typing, wrong for a movement the viewer must follow.
 
 ## 3. Sound
 
-Taps click by themselves. `sfx` in `tutorial.json` adds the rest: `stamp` on a shock, `ding` or `chime` on success, `whoosh` into the ending. `music`: two or three moods, the first at 0. Then `$T/tut.py sound <folder>`.
+Taps click by themselves. `sfx` in `tutorial.json` adds the rest: `stamp` on a shock, `ding` or `chime` on success, `whoosh` into the ending. `music`: two or three moods, the first at 0. Then `"${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts/tut.py" sound <folder>`.
 
 ## 4. production.md
 

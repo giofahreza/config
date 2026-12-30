@@ -26,7 +26,7 @@ The bridge and `n001` are cut from one take, so the bridge sounds unfinished and
 
 1. Run `generate` for all lines as usual.
 2. Write `<folder>/tts/seam/config.json`: the narrator speaker and one line, id `seam`, `text` = bridge + space + `n001` text, with `n001`'s delivery note. Run `qwen_tts.py generate --config` it `--work <folder>/tts/seam`.
-3. `python3 ~/.claude/skills/vid-explainer-child-audio/scripts/split_seam.py <folder>/tts/seam/raw/seam.wav --bridge "<bridge>" --first "<n001 text>" --head <folder>/tts/work/raw/n001.wav --tail <folder>/tts/work/raw/<bridge id>.wav`
+3. `python3 "${CLAUDE_SKILL_DIR}/../vid-explainer-child-audio/scripts/split_seam.py" <folder>/tts/seam/raw/seam.wav --bridge "<bridge>" --first "<n001 text>" --head <folder>/tts/work/raw/n001.wav --tail <folder>/tts/work/raw/<bridge id>.wav`
 4. Run `preview`.
 
 Any later `generate` of `n001` or the bridge overwrites the cut: repeat steps 2–4.

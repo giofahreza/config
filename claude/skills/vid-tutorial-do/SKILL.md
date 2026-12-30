@@ -15,14 +15,14 @@ No folder given: use the only folder under `tutorial/`; if there are several, as
 
 ## 1. Read everything first
 
-Read in full every `*.md` in the folder, `tutorial/defaults.md` if it exists, and `~/.claude/skills/vid-explainer-do/references/identity.md`. Professor IO's look and character come from there; colours and lettering of a tutorial come from `look.tsx` in the starter instead of the palette. Precedence: folder, then project defaults, then these guides. Before any other action, reply with a short checklist: app and kind of recording, length, steps, what is invented and its label, notes for the viewer, forbidden items.
+Read in full every `*.md` in the folder, `tutorial/defaults.md` if it exists, and `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/identity.md`. Professor IO's look and character come from there; colours and lettering of a tutorial come from `look.tsx` in the starter instead of the palette. Precedence: folder, then project defaults, then these guides. Before any other action, reply with a short checklist: app and kind of recording, length, steps, what is invented and its label, notes for the viewer, forbidden items.
 
 No `summary.md`: stop and point to `vid-tutorial-draft`. A `summary.md` that says only `onprogress` is a draft still being written: treat it as missing and stop.
 
 ## 2. Voice, recording and cut before drawing
 
 ```
-bash ~/.claude/skills/vid-tutorial-do/scripts/new.sh <folder>      # puts the starter in; skip if <folder>/remotion exists
+bash "${CLAUDE_SKILL_DIR}/scripts/new.sh" <folder>      # puts the starter in; skip if <folder>/remotion exists
 ```
 
 Invoke the child skills with the Skill tool, passing the folder. Resume from what exists, and continue as soon as each returns.
@@ -45,7 +45,7 @@ Follow the shot table of `production.md` in `remotion/src/Overlay.tsx`; the copi
 - **Host.** `explain` when talking, `point` at the screen, `shocked` or `cheer` at results, `think` at a question, `nod`, `wave`; all actions are in `rig/pose.ts`. He never covers what is being read.
 
 ```
-T=~/.claude/skills/vid-tutorial-do/scripts
+T="${CLAUDE_SKILL_DIR}/scripts"
 $T/tut.py stills <folder> <scratch>/sheet.png [frames]
 ```
 

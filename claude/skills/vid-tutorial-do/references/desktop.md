@@ -1,6 +1,6 @@
 # Recording a desktop app, website or terminal
 
-`T` is `~/.claude/skills/vid-tutorial-do/scripts`.
+`T` is `${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts`.
 
 ```
 bash $T/desk.sh start <state> 2880x1620 <command...>     # hidden screen, app maximised, settings in <state>/home

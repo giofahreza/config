@@ -27,7 +27,7 @@ Read `summary.md` and `lyrics.txt` if they exist: approved lyrics and scenes fro
 From the project root:
 
 ```
-S=~/.claude/skills/vid-children-song-do/scripts/prepare.py
+S="${CLAUDE_SKILL_DIR}/scripts/prepare.py"
 uv run -q $S --song song/<id>                        # audio file lies in the folder
 uv run -q $S "<link or path>" --song song/<id>       # stores it in out/original.* first
 uv run -q $S "<link or path>" [--title "T"]          # new folder
@@ -75,7 +75,7 @@ Run `npm run lint`.
 1. Stills in `video/`: `npx remotion still src/index.ts song <file>.png --frame=N` (N = second x 30), one per lyric line plus title and goodbye. Look at them and fix: nothing cut off, no face or number covered, right object at the right word.
 2. `npx remotion render src/index.ts song out/<name>.mp4 --concurrency=6` (`<name>`: the title in lower case with dashes).
 3. From the MP4: a frame just after each arriving word, and strips of consecutive frames of every entrance and jump. `ffprobe` shows video and audio and the `duration` of `song.json`.
-4. Give full-size frames of every scene to a new subagent without history. Ask what is attached wrong, floating, not really held, bending the wrong way, cut off, covered or miscounted (rules: `~/.claude/skills/vid-explainer-do/references/living-things.md`). Fix real faults and render again as `-v2`; never overwrite an MP4 the user has been given.
+4. Give full-size frames of every scene to a new subagent without history. Ask what is attached wrong, floating, not really held, bending the wrong way, cut off, covered or miscounted (rules: `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/living-things.md`). Fix real faults and render again as `-v2`; never overwrite an MP4 the user has been given.
 
 ## 6. Report
 

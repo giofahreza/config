@@ -10,11 +10,11 @@ Write `<folder>/production.md`, add cue times to the audio config, and build the
 
 ## Inputs
 
-Read `summary.md`, `explainer/defaults.md` if present, `~/.claude/skills/vid-explainer-do/references/scene.md` and `identity.md` beside it, `tts/qwen-tts.config.json` and `tts/work/durations.json`. If durations are missing, or the line IDs or each line's `caption` (else `text`) do not match the summary, stop and ask for `vid-explainer-child-audio`. Never estimate clip lengths.
+Read `summary.md`, `explainer/defaults.md` if present, `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/scene.md` and `identity.md` beside it, `tts/qwen-tts.config.json` and `tts/work/durations.json`. If durations are missing, or the line IDs or each line's `caption` (else `text`) do not match the summary, stop and ask for `vid-explainer-child-audio`. Never estimate clip lengths.
 
 ## Timing
 
-Summary says `Format: short`: read `~/.claude/skills/vid-explainer-do/references/short-loop.md`; its **Timing** section overrides the rules below.
+Summary says `Format: short`: read `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/short-loop.md`; its **Timing** section overrides the rules below.
 
 Compute with a script, not by hand.
 
@@ -39,6 +39,6 @@ Also write `<folder>/tts/work/timing.json`: `{"fps": 30, "durationInFrames": n, 
 
 ## Check and report
 
-Run `python3 ~/.claude/skills/vid-story-child-audio/scripts/qwen_tts.py build --config <folder>/tts/qwen-tts.config.json --work <folder>/tts/work --out <folder>/tts/out`; it must pass, and its output must show no `sped up` note. Check by script that shot frames are contiguous and each cue starts inside its shot.
+Run `python3 "${CLAUDE_SKILL_DIR}/../vid-story-child-audio/scripts/qwen_tts.py" build --config <folder>/tts/qwen-tts.config.json --work <folder>/tts/work --out <folder>/tts/out`; it must pass, and its output must show no `sped up` note. Check by script that shot frames are contiguous and each cue starts inside its shot.
 
 Report the path, runtime, spoken share, shot count and kit size.

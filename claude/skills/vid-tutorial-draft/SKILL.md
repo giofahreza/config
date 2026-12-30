@@ -1,6 +1,6 @@
 ---
 name: vid-tutorial-draft
-description: Use when turning an idea into the script (tutorial/<id>/summary.md) for a short how-to video made from a real screen recording of a desktop app, website, terminal or Android app, such as an Excel or spreadsheet tutorial, a demo or walkthrough of the user's own app, or anything asked for with a "real record", or when revising that script. Not for drawn explainers without a recording; those use vid-explainer-draft.
+description: Use when turning an idea into the script (tutorial/[id]/summary.md) for a short how-to video made from a real screen recording of a desktop app, website, terminal or Android app, such as an Excel or spreadsheet tutorial, a demo or walkthrough of the user's own app, or anything asked for with a "real record", or when revising that script. Not for drawn explainers without a recording; those use vid-explainer-draft.
 argument-hint: <what to teach and in which app, or tutorial folder>
 ---
 
@@ -31,11 +31,11 @@ Use the request first. Ask only what is missing, one `AskUserQuestion` at a time
 - **Length:** 45, 60 or 90 seconds; propose 60, or 75 to 90 when the starting data needs explaining. Context is not what gets cut to save time.
 - **Your take (optional):** one question, "Punya pengalaman atau contoh sendiri soal ini?" (in the user's language), with a skip option. Skipped: never invent an anecdote for them.
 
-The host is always Professor IO: read `~/.claude/skills/vid-explainer-do/references/identity.md` for his character and voice. The narration defaults to everyday Indonesian.
+The host is always Professor IO: read `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/identity.md` for his character and voice. The narration defaults to everyday Indonesian.
 
 ## Try it in the real app first
 
-Before writing a line, do the whole task once by hand: the app decides which buttons exist, what they are called and how the result reads. Read `~/.claude/skills/vid-tutorial-do/references/desktop.md` or `android.md`, start the app the way it says with invented data, and walk through with `drive.py`, looking at a screenshot after each step. For a small change to an existing summary this is needed only for the changed steps.
+Before writing a line, do the whole task once by hand: the app decides which buttons exist, what they are called and how the result reads. Read `${CLAUDE_SKILL_DIR}/../vid-tutorial-do/references/desktop.md` or `android.md` (`T` is `${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts`), start the app the way it says with invented data, and walk through with `${CLAUDE_SKILL_DIR}/../vid-tutorial-do/scripts/drive.py`, looking at a screenshot after each step. For a small change to an existing summary this is needed only for the changed steps.
 
 - Nothing private: hidden screen, new home folder, demo account, invented data. Leave the user's running apps, servers and emulators alone.
 - Write down for each step what to press, where, and the exact result.

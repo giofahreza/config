@@ -33,6 +33,6 @@ Do not repeat line text or anything already in `summary.md` or `story/defaults.m
 
 ## Check and report
 
-Run `python3 ~/.claude/skills/vid-story-child-audio/scripts/qwen_tts.py build --config <story-folder>/tts/qwen-tts.config.json --work <story-folder>/tts/work --out <story-folder>/tts/out`; it must pass with no line sped up. Check by script that shot frames are contiguous and each cue starts inside its shot.
+Run `python3 "${CLAUDE_SKILL_DIR}/../vid-story-child-audio/scripts/qwen_tts.py" build --config <story-folder>/tts/qwen-tts.config.json --work <story-folder>/tts/work --out <story-folder>/tts/out`; it must pass with no line sped up. Check by script that shot frames are contiguous and each cue starts inside its shot.
 
 Report the path, runtime, spoken share, longest silence, blocked assets, and that the build in `vid-story-do` is next.

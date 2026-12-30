@@ -1,6 +1,6 @@
 ---
 name: vid-instrumental-music
-description: Use when the user wants original instrumental music without singing for this project (instrumental/<album>/<song>/), an album or a single song, such as calm, lofi, cinematic, sleep, study, nature or happy background music from a theme or mood, or wants such a track changed. Not for sung children's songs, remixes of existing songs, or the background music of an explainer.
+description: Use when the user wants original instrumental music without singing for this project (instrumental/[album]/[song]/), an album or a single song, such as calm, lofi, cinematic, sleep, study, nature or happy background music from a theme or mood, or wants such a track changed. Not for sung children's songs, remixes of existing songs, or the background music of an explainer.
 argument-hint: <theme or mood, or album or song folder to continue or change> [number of songs, length, instruments, notes]
 ---
 
@@ -19,7 +19,7 @@ instrumental/<n>/<k>/   one song: song.py, summary.md, <name>.mp3 with the album
 
 Never copy a melody. A song or artist named as reference gives only mood, tempo and kind of instruments. You cannot hear: measuring finds faults, never beauty. The user's ears decide; say so in the report.
 
-`S=~/.claude/skills/vid-instrumental-music/scripts/studio.py`, run from the project root with `uv run -q $S ...`.
+`S="${CLAUDE_SKILL_DIR}/scripts/studio.py"`, run from the project root with `uv run -q $S ...`.
 
 ## 1. Plan
 
@@ -100,7 +100,7 @@ export const Cover = () => (
 );
 ```
 
-- `./nature` has sky, clouds, hills, trees, houses, grass, water, rain, snow, leaves, mist and light: read `~/.claude/skills/vid-instrumental-video/assets/video/src/nature.tsx`. It is drawn for 1920x1080: wrap it in `<g transform="translate(-390 0) scale(0.927)">`, which shows its middle. `./music` gives `rnd`. Draw everything else yourself, soft and without outlines. Nothing moves; use `t={5}` where a time is needed.
+- `./nature` has sky, clouds, hills, trees, houses, grass, water, rain, snow, leaves, mist and light: read `${CLAUDE_SKILL_DIR}/../vid-instrumental-video/assets/video/src/nature.tsx`. It is drawn for 1920x1080: wrap it in `<g transform="translate(-390 0) scale(0.927)">`, which shows its middle. `./music` gives `rnd`. Draw everything else yourself, soft and without outlines. Nothing moves; use `t={5}` where a time is needed.
 - **One main thing** from the album's theme, large in the middle (about y 280-840), light against dark or dark against light; it must be clear at the size of a stamp.
 - No text and no logo in it: the script puts the album title at the top (y 70-190) and the artist's watermark at the bottom (y 885-960). Keep both places calm and not too light, without reflections or grass running through the letters.
 

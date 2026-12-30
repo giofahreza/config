@@ -1,6 +1,6 @@
 ---
 name: vid-explainer-draft
-description: Use when turning a topic, question, article or fun fact into the researched narration script (explainer/<id>/summary.md) for a narrated animated explainer video (2D or blocky 3D), or when revising that script.
+description: Use when turning a topic, question, article or fun fact into the researched narration script (explainer/[id]/summary.md) for a narrated animated explainer video (2D or blocky 3D), or when revising that script.
 argument-hint: <topic, question, source, or explainer folder>
 ---
 
@@ -27,21 +27,21 @@ That folder is yours: the finished `summary.md` replaces the placeholder. A `sum
 Use the request and supplied sources first. Ask only what is missing, one `AskUserQuestion` at a time, in the user's language:
 
 - **Topic:** what question should the video answer?
-- **Format:** `short` (portrait, always a seamless loop) or `landscape`. Short, portrait, vertical, Shorts, Reels or TikTok mean `short`. For `short`, read `~/.claude/skills/vid-explainer-do/references/short-loop.md` first; it overrides this file and `references/script.md`.
+- **Format:** `short` (portrait, always a seamless loop) or `landscape`. Short, portrait, vertical, Shorts, Reels or TikTok mean `short`. For `short`, read `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/short-loop.md` first; it overrides this file and `references/script.md`.
 - **Length:** landscape 3, 6 or 12 minutes, or custom; propose 3 minutes. Short lengths are in `short-loop.md`.
 
-- **Style:** the animation look. The choices are the files in `~/.claude/skills/vid-explainer-do/references/styles/` (now `2d` and `3d-roblox`); recommend `2d`, the channel's look. "roblox" means `3d-roblox`. A requested style with no file there: say it is not available yet and offer these.
+- **Style:** the animation look. The choices are the files in `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/styles/` (now `2d` and `3d-roblox`); recommend `2d`, the channel's look. "roblox" means `3d-roblox`. A requested style with no file there: say it is not available yet and offer these.
 
 - **Your take (optional):** one question, "Punya pendapat atau contoh sendiri soal ini?" (in the user's language), with a skip option. Use what the user gives, marked as their view or experience, not as fact. Skipped or empty: continue without one; never invent an opinion or anecdote for them.
 
-Choose the angle yourself. The narrator is always Professor IO: read `~/.claude/skills/vid-explainer-do/references/identity.md` before writing, and write in his voice. The narration defaults to everyday Indonesian; format and scene rules are in `~/.claude/skills/vid-explainer-do/references/scene.md`. Write scene notes that fit any style: what is there and what happens, not how it is drawn.
+Choose the angle yourself. The narrator is always Professor IO: read `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/identity.md` before writing, and write in his voice. The narration defaults to everyday Indonesian; format and scene rules are in `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/scene.md`. Write scene notes that fit any style: what is there and what happens, not how it is drawn.
 
 ## Choose the shape
 
 Before choosing an angle, hook, place or visual device, run from the project root:
 
 ```
-python3 ~/.claude/skills/vid-explainer-draft/scripts/variety.py explainer
+python3 "${CLAUDE_SKILL_DIR}/scripts/variety.py" explainer
 ```
 
 (add `--skip <n>` when revising video `<n>`). Pick `structure`, `opening`, `ending`, `opening place`, `main visual device` and `sign-off` from the choices marked `ok`, and `sets` not listed as off. Pick what suits the topic. A choice the user asks for wins over the list; say that it repeats.

@@ -8,7 +8,7 @@ argument-hint: <explainer-folder, e.g. ./explainer/1>
 
 Voices `summary.md` without rewriting it.
 
-**Shared engine.** Read `~/.claude/skills/vid-story-child-audio/SKILL.md` and its `references/qwen-cloud.md` with the Read tool. Its stop rule, gateway settings and script apply here unchanged. Its story-specific voice casting, emotion variants, listening-test retelling and next-skill names do not.
+**Shared engine.** Read `${CLAUDE_SKILL_DIR}/../vid-story-child-audio/SKILL.md` and its `references/qwen-cloud.md` with the Read tool. Its stop rule, gateway settings and script apply here unchanged. Its story-specific voice casting, emotion variants, listening-test retelling and next-skill names do not.
 
 ## Config
 
@@ -22,12 +22,12 @@ Use the `tts` engine: it reads verbatim and gives the same result for the same i
 
 ## Short format
 
-Summary says `Format: short`: follow **Seam voice** in `~/.claude/skills/vid-explainer-do/references/short-loop.md` after `generate`.
+Summary says `Format: short`: follow **Seam voice** in `${CLAUDE_SKILL_DIR}/../vid-explainer-do/references/short-loop.md` after `generate`.
 
 ## Generate, check, build
 
 ```
-S=~/.claude/skills/vid-story-child-audio/scripts/qwen_tts.py
+S="${CLAUDE_SKILL_DIR}/../vid-story-child-audio/scripts/qwen_tts.py"
 python3 $S generate --config <folder>/tts/qwen-tts.config.json --work <folder>/tts/work
 python3 $S preview  --config <folder>/tts/qwen-tts.config.json --work <folder>/tts/work
 python3 $S build    --config <folder>/tts/qwen-tts.config.json --work <folder>/tts/work --out <folder>/tts/out   # after cue times
