@@ -1,0 +1,66 @@
+{
+  "layout": "compare",
+  "headline": "THE OLD WAY VS. THE NEW WAY",
+  "subheadline": "RPA Integration vs. Dynamic Parsing",
+  "tagline": "Comparing brittle scripts to intelligent web navigation.",
+  "code": [
+    "function scrape() {",
+    "  const el = document",
+    "    .querySelector(",
+    "      'div:nth-child(3)' +",
+    "      ' > span.x9f');",
+    "  // breaks on redesign",
+    "  el.click();",
+    "  setTimeout(scrape, 5000);",
+    "}"
+  ],
+  "tree": {
+    "top": [
+      "DOM",
+      "<html>"
+    ],
+    "columns": [
+      [
+        [
+          0,
+          "<head>"
+        ],
+        [
+          1,
+          "<meta>"
+        ],
+        [
+          1,
+          "<title>"
+        ]
+      ],
+      [
+        [
+          0,
+          "<body>"
+        ],
+        [
+          1,
+          "<main>"
+        ],
+        [
+          2,
+          "<h1>"
+        ],
+        [
+          2,
+          "<p>"
+        ]
+      ]
+    ]
+  },
+  "old": {
+    "title": "Old",
+    "body": "Brittle scripts that break."
+  },
+  "new": {
+    "title": "New",
+    "body": "Dynamic page parsing."
+  },
+  "footer": "www.giofahreza.com"
+}

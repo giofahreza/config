@@ -1,0 +1,40 @@
+{
+  "layout": "list",
+  "title": [
+    "New AI models,",
+    "December 2026"
+  ],
+  "subtitle": "Four to know, with API price per 1M tokens",
+  "items": [
+    {
+      "name": "GPT-6.3 Astra",
+      "meta": "OpenAI, Dec 11",
+      "note": "New flagship for the hardest work",
+      "value": 40,
+      "label": "$8 in / $40 out"
+    },
+    {
+      "name": "Gemini Helium",
+      "meta": "Google, Dec 18",
+      "note": "1M-token context, high-volume work",
+      "value": 7.5,
+      "label": "$1.50 in / $7.50 out"
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "meta": "Anthropic, Dec 21",
+      "note": "Long-running agentic coding",
+      "value": 20,
+      "label": "$4 in / $20 out"
+    },
+    {
+      "name": "Claude Sonnet 5.6",
+      "meta": "Anthropic, Dec 21",
+      "note": "Well-scoped coding and agent tasks",
+      "value": 10,
+      "label": "$2 in / $10 out"
+    }
+  ],
+  "source": "Bar = output price. Source: official release notes and pricing pages, checked Dec 31, 2026.",
+  "footer": "www.giofahreza.com"
+}

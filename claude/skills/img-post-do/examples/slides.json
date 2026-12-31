@@ -1,0 +1,68 @@
+{
+  "layout": "slides",
+  "brand": "io-workbench",
+  "theme": {
+    "ground": "#0f0c09",
+    "text": "#f1e5d3",
+    "muted": "#c3ae96",
+    "button": "#80582f",
+    "accent": "#e3b57a",
+    "edge": "#66513d"
+  },
+  "slides": [
+    {
+      "title": "Your dev machine, on your phone.",
+      "body": "io-workbench is a self-hosted workspace for code, Git, databases and a terminal.",
+      "fan": [
+        "diff.png",
+        "table.png",
+        "term.png"
+      ]
+    },
+    {
+      "title": "Read the diff before you commit.",
+      "body": "See every added and removed line, then stage and commit from the same app.",
+      "shot": "diff.png",
+      "crop": [
+        0,
+        880
+      ],
+      "width": 920
+    },
+    {
+      "title": "Check a row without your laptop.",
+      "body": "Browse and edit SQLite, PostgreSQL, MySQL and MariaDB.",
+      "shot": "table.png",
+      "crop": [
+        800,
+        1750
+      ],
+      "width": 920
+    },
+    {
+      "title": "A real shell, with the keys phones miss.",
+      "body": "ESC, CTRL, TAB and arrows sit above your keyboard.",
+      "shot": "term.png",
+      "crop": [
+        0,
+        1335
+      ],
+      "width": 690
+    },
+    {
+      "title": "Start an agent inside the project.",
+      "body": "Chat with Claude, Codex or Gemini, using the CLIs set up on your server.",
+      "shot": "projects.png",
+      "crop": [
+        0,
+        1200
+      ],
+      "width": 740
+    },
+    {
+      "title": "Your server does the work.",
+      "body": "The phone is the client. Run io-workbench on your own machine and reach it over a VPN or tunnel.",
+      "link": "workbench.giofahreza.com"
+    }
+  ]
+}
