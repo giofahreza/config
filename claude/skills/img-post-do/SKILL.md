@@ -36,7 +36,7 @@ If none fits, say so and add a layout component under `template/src/` (and its t
 | Opinion reads as opinion | A ranking or tip nobody measured says so in the title or `source` ("My rule of thumb") |
 | App promos show the real app | Capture screens; do not draw mock-ups |
 | Product colours first | `slides` has `theme` for the app's own colours; `compare` and `list` are always red |
-| Footer | The user's own product: its site. Anything else, third-party tools included: `www.giofahreza.com` |
+| Footer | The user's own product: its site. Anything else, third-party tools included: `thecode.id` |
 | Plain copy | One idea per slide; no "seamless", "unlock", em dashes or middle-dot chains |
 
 ## Capturing app screenshots
